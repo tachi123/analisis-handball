@@ -30,6 +30,11 @@ describe('shipped public artifacts', () => {
     expect(forecast.coverage).toMatchObject({ matches_total: 8, matches_counted: 6, pending: 2 })
     expect(forecast.fixtures).toHaveLength(2)
     expect(forecast.fixtures.some((fixture) => fixture.home === 'Lanús C' && fixture.away === 'S.A.P.A.')).toBe(true)
+    expect(forecast.journey).toHaveLength(3)
+    expect(forecast.journey.map((match) => match.stage)).toEqual(['Cuartos de final', 'Semifinal', 'Final'])
+    expect(forecast.journey[0]).toMatchObject({ opponent: 'Municipalidad de Pilar', home_goals: 33, away_goals: 24, forecast_status: 'reconstructed' })
+    expect(forecast.journey[2]).toMatchObject({ opponent: 'Lanús C', forecast_status: 'upcoming' })
+    expect(forecast.opening_champion_probability).toBeGreaterThan(0)
   })
 
   it('decodes the completed forecast and retains its pre-match archive', () => {

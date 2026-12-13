@@ -18,6 +18,54 @@
     "label": "6 de 8 partidos con resultado · 6 planillas confirmadas"
   },
   "sapa_champion_probability": 0.4604,
+  "opening_champion_probability": 0.1281,
+  "journey": [
+    {
+      "round": 1,
+      "stage": "Cuartos de final",
+      "date": "2026-12-06",
+      "opponent": "Municipalidad de Pilar",
+      "sapa_location": "home",
+      "home": "S.A.P.A.",
+      "away": "Municipalidad de Pilar",
+      "home_goals": 33,
+      "away_goals": 24,
+      "sapa_advance_probability_before": 0.6133,
+      "regulation_draw_probability_before": 0.0545,
+      "sapa_champion_probability_before": 0.1281,
+      "forecast_status": "reconstructed"
+    },
+    {
+      "round": 2,
+      "stage": "Semifinal",
+      "date": "2026-12-08",
+      "opponent": "Palermo Handball",
+      "sapa_location": "away",
+      "home": "Palermo Handball",
+      "away": "S.A.P.A.",
+      "home_goals": 28,
+      "away_goals": 31,
+      "sapa_advance_probability_before": 0.3834,
+      "regulation_draw_probability_before": 0.0534,
+      "sapa_champion_probability_before": 0.1892,
+      "forecast_status": "reconstructed"
+    },
+    {
+      "round": 3,
+      "stage": "Final",
+      "date": "2026-12-13",
+      "opponent": "Lanús C",
+      "sapa_location": "away",
+      "home": "Lanús C",
+      "away": "S.A.P.A.",
+      "home_goals": null,
+      "away_goals": null,
+      "sapa_advance_probability_before": 0.4604,
+      "regulation_draw_probability_before": 0.0533,
+      "sapa_champion_probability_before": 0.4604,
+      "forecast_status": "upcoming"
+    }
+  ],
   "teams": [
     {
       "club": "Lanús C",
@@ -78,5 +126,5 @@
       "away_advance_probability": 0.4604
     }
   ],
-  "disclosure": "Estimación estadística, no garantía. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada."
+  "disclosure": "Pronóstico estadístico, no garantía. Los porcentajes anteriores se reconstruyeron con los resultados disponibles antes de cada ronda; no son capturas guardadas en esas fechas. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada."
 }

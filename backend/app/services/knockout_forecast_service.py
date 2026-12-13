@@ -24,6 +24,18 @@ class KnockoutMatch:
     away: str
 
 
+@dataclass(frozen=True)
+class BracketMatch:
+    """One bracket node whose teams may come from an earlier match."""
+
+    key: str
+    round_number: int
+    home: str | None = None
+    away: str | None = None
+    home_source: tuple[str, str] | None = None
+    away_source: tuple[str, str] | None = None
+
+
 def build_knockout_forecast(
     teams: list[str],
     history: list[HistoricalResult],
@@ -87,3 +99,50 @@ def build_knockout_forecast(
             for match, _, _, probabilities in fixture_models
         ],
     }
+
+
+def build_bracket_champion_forecast(
+    teams: list[str],
+    history: list[HistoricalResult],
+    matches: list[BracketMatch],
+    champion_match_key: str,
+    *,
+    simulations: int = 20_000,
+    seed: int = 20261213,
+) -> list[dict[str, Any]]:
+    """Simulate a bracket with explicit winner/loser paths and neutral venues."""
+    if not teams or not matches:
+        return []
+    model_teams = sorted(set(teams) | {match.home for match in history} | {match.away for match in history})
+    model = replace(_fit_goal_model(model_teams, history), home_advantage=0.0)
+    score_cdfs: dict[tuple[str, str], tuple[list[float], list[float]]] = {}
+    champions = {team: 0 for team in teams}
+    rng = Random(seed)
+
+    def participant(match: BracketMatch, side: str, prior: dict[str, tuple[str, str]]) -> str:
+        direct = getattr(match, side)
+        source = getattr(match, f"{side}_source")
+        if direct is not None:
+            return direct
+        if source is None or source[1] not in prior or source[0] not in {"winner", "loser"}:
+            raise ValueError(f"Bracket match {match.key} has an unresolved {side} participant.")
+        return prior[source[1]][0 if source[0] == "winner" else 1]
+
+    for _ in range(simulations):
+        resolved: dict[str, tuple[str, str]] = {}
+        for match in sorted(matches, key=lambda item: (item.round_number, item.key)):
+            home, away = participant(match, "home", resolved), participant(match, "away", resolved)
+            cdfs = score_cdfs.get((home, away))
+            if cdfs is None:
+                home_mean, away_mean = _expected_goals(home, away, model)
+                cdfs = (_poisson_cdf(home_mean), _poisson_cdf(away_mean))
+                score_cdfs[(home, away)] = cdfs
+            home_goals, away_goals = _sample_score(cdfs[0], rng), _sample_score(cdfs[1], rng)
+            winner, loser = (home, away) if home_goals > away_goals else (away, home) if away_goals > home_goals else ((home, away) if rng.random() < 0.5 else (away, home))
+            resolved[match.key] = (winner, loser)
+        champions[resolved[champion_match_key][0]] += 1
+
+    return [
+        {"club": team, "champion_probability": round(champions[team] / simulations, 4)}
+        for team in sorted(teams, key=lambda team: (-champions[team], team))
+    ]

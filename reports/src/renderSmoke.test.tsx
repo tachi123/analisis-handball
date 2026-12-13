@@ -6,6 +6,8 @@ import { Competitions } from './Competitions'
 import { CompetitionDetail } from './CompetitionDetail'
 import { Forecast } from './Forecast'
 import { SeasonProfile } from './SeasonProfile'
+import { decodeKnockoutForecast } from './knockoutForecast'
+import { Super8Forecast } from './Super8Forecast'
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../public/${name}`, import.meta.url), 'utf-8'))
 const noop = () => undefined
@@ -16,6 +18,7 @@ describe('public competition views render with the shipped artifacts', () => {
   const super8 = decodePublicCompetition(read('tournament_super-8-permanencia-2026.json'))
   const aperturaB = decodePublicCompetition(read('tournament_apertura-zona-b-2026.json'))
   const forecast = decodePublicForecast(read('forecast_permanencia-2026.json'))
+  const super8Forecast = decodeKnockoutForecast(read('forecast_super-8-permanencia-2026.json'))
 
   it('renders the catalog', () => {
     const html = renderToString(<Competitions catalog={catalog} onOpen={noop} onForecast={noop} onHome={noop} />)
@@ -44,6 +47,17 @@ describe('public competition views render with the shipped artifacts', () => {
     expect(cards).toContain('SAPA vs')
     expect(cards).toContain('Lanús C')
     expect(cards).toContain('Pronóstico de la final')
+  })
+
+  it('renders SAPA’s full Super 8 journey and pre-match chances', () => {
+    const html = renderToString(<Super8Forecast forecast={super8Forecast} onBack={noop} onHome={noop} onTournament={noop} />)
+    expect(html).toContain('El camino de')
+    expect(html).toContain('Antes de arrancar')
+    expect(html).toContain('13%')
+    expect(html).toContain('Cuartos de final')
+    expect(html).toContain('Semifinal')
+    expect(html).toContain('Probabilidad actual de avanzar')
+    expect(html).toContain('Pronóstico histórico reconstruido')
   })
 
   it('renders the completed closing view with its preserved pre-match appendix', () => {

@@ -11,6 +11,7 @@ import { SeasonProfile } from './SeasonProfile'
 import { decodeKnockoutForecast, type KnockoutForecast } from './knockoutForecast'
 import { Super8Forecast } from './Super8Forecast'
 import { normalizedClub } from './competitionFormat'
+import { appRouteSearch, readAppRoute, type AppRoute } from './appRoute'
 
 const n = (value: unknown) => typeof value === 'number' ? value : 0
 const pct = (numerator: number, denominator: number) => denominator ? `${Math.round((numerator / denominator) * 100)}%` : '—'
@@ -36,7 +37,7 @@ function sapaSide(entry: PublicReportCatalogEntry) {
   return isSapa(entry.home_team) ? 'home' : isSapa(entry.away_team) ? 'away' : null
 }
 
-function SapaLanding({ catalog, tournament, tournamentCatalog, onOpen, onCompetitions, onForecast }: { catalog: PublicReportCatalog; tournament: PublicTournament | null; tournamentCatalog: PublicTournamentCatalog | null; onOpen: (key: string) => void; onCompetitions: () => void; onForecast: (key: string) => void }) {
+function SapaLanding({ catalog, tournament, tournamentCatalog, super8Forecast, onOpen, onCompetitions, onForecast }: { catalog: PublicReportCatalog; tournament: PublicTournament | null; tournamentCatalog: PublicTournamentCatalog | null; super8Forecast: KnockoutForecast | null; onOpen: (key: string) => void; onCompetitions: () => void; onForecast: (key: string) => void }) {
   const sapaReports = catalog.reports.filter((entry) => sapaSide(entry))
   const entries = sapaReports.length ? sapaReports : catalog.reports
   const complete = entries.filter((entry) => entry.summary.coverage_status === 'complete')
@@ -61,7 +62,8 @@ function SapaLanding({ catalog, tournament, tournamentCatalog, onOpen, onCompeti
   const scoreSource = (entry: PublicReportCatalogEntry) => typeof entry.summary.official_home_goals === 'number' && typeof entry.summary.official_away_goals === 'number' ? 'resultado oficial' : 'resultado observado'
   const rival = (entry: PublicReportCatalogEntry) => sapaSide(entry) === 'home' ? entry.away_team : entry.home_team
   const standing = tournament?.standings.find((row) => isSapa(row.club))
-  const titleChance = tournament?.forecast?.teams.find((row) => isSapa(row.club))?.champion_probability
+  const titleChance = super8Forecast?.sapa_champion_probability ?? tournament?.forecast?.teams.find((row) => isSapa(row.club))?.champion_probability
+  const titleChanceLabel = super8Forecast ? 'probabilidad estimada de ganar el Super 8' : 'probabilidad estimada de campeón'
   const playerSummary = catalog.player_summary.filter((player) => isSapa(player.team))
   const playerCoverageLabel = (reportsInSquad: number) => `Plantel en ${reportsInSquad}/${complete.length} análisis`
   const totalWithAverage = (value: number, reportsInSquad: number) => `${value} (${reportsInSquad ? (value / reportsInSquad).toFixed(1).replace('.', ',') : '—'})`
@@ -70,7 +72,7 @@ function SapaLanding({ catalog, tournament, tournamentCatalog, onOpen, onCompeti
     ?? tournamentCatalog?.tournaments.find((entry) => entry.forecast_file)
   return <main className="report-shell home-shell" aria-labelledby="sapa-home-title">
     <header className="hero home-hero"><p className="eyebrow">SAPA · Centro de partidos</p><h1 id="sapa-home-title">Partidos <span>analizados</span></h1><p>El resultado usa la planilla oficial cuando está confirmada; las métricas salen de acciones observadas. No reemplazan la tabla oficial del torneo.</p><div className="hero-actions"><button className="home-link tournament-link" onClick={onCompetitions}>Torneos 2026 →</button>{activeForecast && <button className="home-link tournament-link" onClick={() => onForecast(activeForecast.key)}>{activeForecast.key === 'super-8-permanencia-2026' ? 'Pronóstico de la final →' : 'Pronóstico de cierre →'}</button>}</div></header>
-    {standing && <section className="sapa-tournament-bridge" aria-label="SAPA en el torneo"><div><p className="eyebrow">SAPA en el torneo</p><strong>#{standing.pos}</strong><span>posición actual · {standing.points} puntos</span></div><div><strong>{titleChance === undefined ? '—' : `${Math.round(titleChance * 100)}%`}</strong><span>probabilidad estimada de campeón</span></div><button onClick={onCompetitions}>Ver torneos →</button></section>}
+    {standing && <section className="sapa-tournament-bridge" aria-label="SAPA en el torneo"><div><p className="eyebrow">SAPA en Permanencia</p><strong>#{standing.pos}</strong><span>fase regular · {standing.points} puntos</span></div>{titleChance !== undefined && <div><strong>{Math.round(titleChance * 100)}%</strong><span>{titleChanceLabel}</span></div>}<button onClick={onCompetitions}>Ver torneos →</button></section>}
     {tournamentCatalog && <section className="home-competitions" aria-label="Torneos 2026">
       <div className="section-heading"><div><p className="eyebrow">Temporada 2026</p><h2>Torneos</h2></div><button className="home-link" onClick={onCompetitions}>Ver todos →</button></div>
       <div className="home-competition-row">{tournamentCatalog.tournaments.map((entry) => <article className="home-competition-card" key={entry.key}>
@@ -311,19 +313,20 @@ function VideoPlayer({ videoId, videoSeconds }: VideoPlayerProps) {
 }
 
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(() => readAppRoute(window.location.search))
   const [report, setReport] = useState<PublicReport | null>(null)
   const [message, setMessage] = useState('Cargando informe público…')
   const [catalog, setCatalog] = useState<PublicReportCatalog | null>(null)
   const [catalogLoaded, setCatalogLoaded] = useState(false)
-  const [selectedReportKey, setSelectedReportKey] = useState<string | null>(null)
-  const [view, setView] = useState<'home' | 'report' | 'competitions' | 'competition' | 'forecast' | 'super8-forecast' | 'season'>('home')
+  const [selectedReportKey, setSelectedReportKey] = useState<string | null>(() => readAppRoute(window.location.search).reportKey ?? null)
+  const view = route.view
   const [tournament, setTournament] = useState<PublicTournament | null>(null)
   const [tournamentCatalog, setTournamentCatalog] = useState<PublicTournamentCatalog | null>(null)
   const [competitions, setCompetitions] = useState<Record<string, PublicCompetition>>({})
-  const [activeCompetitionKey, setActiveCompetitionKey] = useState<string | null>(null)
+  const activeCompetitionKey = route.competitionKey ?? null
   const [forecast, setForecast] = useState<PublicForecast | null>(null)
   const [super8Forecast, setSuper8Forecast] = useState<KnockoutForecast | null>(null)
-  const [seasonClub, setSeasonClub] = useState('Lanús C')
+  const seasonClub = route.club ?? 'Lanús C'
   const [seasonCompetitions, setSeasonCompetitions] = useState<PublicCompetition[]>([])
   const [publicMessage, setPublicMessage] = useState('')
   const [selectedBlock, setSelectedBlock] = useState<string | null>(null)
@@ -331,8 +334,23 @@ export default function App() {
 const [kind, setKind] = useState('all')
 const [team, setTeam] = useState<'all' | 'home' | 'away'>('all')
 const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
-const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: string | null; videoSeconds: number } | null>(null)
-  
+  const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: string | null; videoSeconds: number } | null>(null)
+
+  function navigate(nextRoute: AppRoute, historyMode: 'push' | 'replace' | 'pop' = 'push') {
+    if (historyMode !== 'pop') {
+      const url = new URL(window.location.href)
+      url.search = appRouteSearch(nextRoute)
+      window.history[historyMode === 'replace' ? 'replaceState' : 'pushState']({}, '', url)
+    }
+    setRoute(nextRoute)
+    if (nextRoute.reportKey) setSelectedReportKey(nextRoute.reportKey)
+  }
+
+  useEffect(() => {
+    const handlePopState = () => navigate(readAppRoute(window.location.search), 'pop')
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -342,7 +360,7 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
         const decoded = decodePublicReportCatalog(data)
         if (!active) return
         setCatalog(decoded)
-        setSelectedReportKey(decoded.reports[0]?.key ?? null)
+        setSelectedReportKey((current) => current ?? decoded.reports[0]?.key ?? null)
       })
       .catch(() => { if (active) setCatalog(null) })
       .finally(() => { if (active) setCatalogLoaded(true) })
@@ -368,6 +386,17 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
   }, [])
 
   useEffect(() => {
+    const entry = tournamentCatalog?.tournaments.find((item) => item.key === 'super-8-permanencia-2026')
+    if (!entry?.forecast_file) return
+    let active = true
+    fetch(entry.forecast_file)
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => { if (active) setSuper8Forecast(decodeKnockoutForecast(data)) })
+      .catch(() => { if (active) setSuper8Forecast(null) })
+    return () => { active = false }
+  }, [tournamentCatalog])
+
+  useEffect(() => {
     if (!catalogLoaded || (catalog && catalog.reports.length > 0 && !selectedReportKey)) return
     let active = true
     const file = selectedReportKey ? reportFileName(selectedReportKey) : 'report.json'
@@ -386,8 +415,7 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
 
   function selectReport(key: string) {
     startTransition(() => {
-      setView('report')
-      setSelectedReportKey(key)
+      navigate({ view: 'report', reportKey: key })
       setPlayerSlug('all')
       setKind('all')
       setTeam('all')
@@ -413,52 +441,17 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
     return decoded
   }
 
-  async function openCompetition(key: string) {
-    setPublicMessage('Cargando torneo…')
-    setActiveCompetitionKey(key)
-    setView('competition')
-    try {
-      await loadCompetition(key)
-      setPublicMessage('')
-    } catch {
-      setPublicMessage('No se pudo abrir el torneo. Actualizá la página o volvé a intentar.')
-    }
+  function openCompetition(key: string) {
+    navigate({ view: 'competition', competitionKey: key })
   }
 
-  async function openForecast(key = 'permanencia-2026') {
-    if (key === 'super-8-permanencia-2026') {
-      setView('super8-forecast')
-      if (super8Forecast) return
-      setPublicMessage('Cargando pronóstico del Super 8…')
-      try {
-        const entry = entryFor(key)
-        if (!entry?.forecast_file) throw new Error('Super 8 forecast missing')
-        const response = await fetch(entry.forecast_file)
-        if (!response.ok) throw new Error('Super 8 forecast failed')
-        setSuper8Forecast(decodeKnockoutForecast(await response.json()))
-        setPublicMessage('')
-      } catch { setPublicMessage('No se pudo abrir el pronóstico del Super 8.') }
-      return
-    }
-    setView('forecast')
-    if (forecast) return
-    setPublicMessage('Cargando pronóstico…')
-    try {
-      const loaded = await loadForecast()
-      if (!loaded) {
-        setPublicMessage('El pronóstico todavía no está publicado.')
-        return
-      }
-      await loadCompetition(loaded.public_key)
-      setPublicMessage('')
-    } catch {
-      setPublicMessage('No se pudo abrir el pronóstico.')
-    }
+  function openForecast(key = 'permanencia-2026') {
+    navigate({ view: key === 'super-8-permanencia-2026' ? 'super8-forecast' : 'forecast', competitionKey: key })
   }
 
-  async function loadForecast(): Promise<PublicForecast | null> {
-    if (forecast) return forecast
-    const entry = tournamentCatalog?.tournaments.find((item) => item.forecast_file)
+  async function loadForecast(key = 'permanencia-2026'): Promise<PublicForecast | null> {
+    if (forecast?.public_key === key) return forecast
+    const entry = tournamentCatalog?.tournaments.find((item) => item.key === key && item.forecast_file)
     if (!entry?.forecast_file) return null
     const response = await fetch(entry.forecast_file)
     if (!response.ok) throw new Error('Forecast fetch failed')
@@ -467,10 +460,12 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
     return decoded
   }
 
-  async function openSeason(club: string) {
-    setSeasonClub(club)
+  function openSeason(club: string) {
+    navigate({ view: 'season', club })
+  }
+
+  async function loadSeason(club: string) {
     setSeasonCompetitions([])
-    setView('season')
     setPublicMessage('Cargando la temporada…')
     const keys = ['permanencia-2026', 'apertura-zona-a-2026', 'apertura-zona-b-2026']
     try {
@@ -489,6 +484,37 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
     }
   }
 
+  useEffect(() => {
+    if (!tournamentCatalog) return
+    let active = true
+    const restoreCurrentRoute = async () => {
+      try {
+        if (view === 'competition' && activeCompetitionKey) {
+          setPublicMessage('Cargando torneo…')
+          await loadCompetition(activeCompetitionKey)
+          if (active) setPublicMessage('')
+        } else if (view === 'forecast') {
+          setPublicMessage('Cargando pronóstico…')
+          const loaded = await loadForecast(activeCompetitionKey ?? 'permanencia-2026')
+          if (!loaded) throw new Error('Forecast is not published')
+          await loadCompetition(loaded.public_key)
+          if (active) setPublicMessage('')
+        } else if (view === 'super8-forecast') {
+          if (super8Forecast) setPublicMessage('')
+          else setPublicMessage('Cargando pronóstico del Super 8…')
+        } else if (view === 'season') {
+          await loadSeason(seasonClub)
+        }
+      } catch {
+        if (!active) return
+        if (view === 'competition') setPublicMessage('No se pudo abrir el torneo. Actualizá la página o volvé a intentar.')
+        else if (view === 'forecast') setPublicMessage('No se pudo abrir el pronóstico.')
+      }
+    }
+    void restoreCurrentRoute()
+    return () => { active = false }
+  }, [view, activeCompetitionKey, seasonClub, tournamentCatalog, super8Forecast])
+
   const statusMessage = (text: string) => <main className="report-status"><p role="status">{text}</p></main>
 
   const reportIncidents = report?.incidents ?? []
@@ -497,15 +523,15 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
   const defaultVideoSeconds = reportIncidents.find((incident) => incident.video_seconds !== null)?.video_seconds ?? 0
   if (view === 'competitions') {
     if (!tournamentCatalog) return statusMessage(publicMessage || 'Cargando torneos…')
-    return <Competitions catalog={tournamentCatalog} onOpen={openCompetition} onForecast={openForecast} onHome={() => setView('home')} />
+    return <Competitions catalog={tournamentCatalog} onOpen={openCompetition} onForecast={openForecast} onHome={() => navigate({ view: 'home' })} />
   }
   if (view === 'competition') {
     const competition = activeCompetitionKey ? competitions[activeCompetitionKey] : null
     if (!competition) return statusMessage(publicMessage || 'Cargando torneo…')
     return <CompetitionDetail
       competition={competition}
-      onBack={() => setView('competitions')}
-      onHome={() => setView('home')}
+      onBack={() => navigate({ view: 'competitions' })}
+      onHome={() => navigate({ view: 'home' })}
       onForecast={competition.public_key === 'permanencia-2026' ? () => openForecast('permanencia-2026') : competition.public_key === 'super-8-permanencia-2026' ? () => openForecast('super-8-permanencia-2026') : undefined}
       onSeason={competition.public_key === 'permanencia-2026' ? () => openSeason(forecast?.rival_profile.club ?? 'Lanús C') : undefined}
     />
@@ -515,15 +541,15 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
     return <Forecast
       forecast={forecast}
       tournament={competitions['permanencia-2026'] ?? null}
-      onBack={() => setView('competitions')}
-      onHome={() => setView('home')}
+      onBack={() => navigate({ view: 'competitions' })}
+      onHome={() => navigate({ view: 'home' })}
       onTournament={() => openCompetition('permanencia-2026')}
       onSeason={() => openSeason(forecast.rival_profile.club ?? 'Lanús C')}
     />
   }
   if (view === 'super8-forecast') {
     if (!super8Forecast) return statusMessage(publicMessage || 'Cargando pronóstico del Super 8…')
-    return <Super8Forecast forecast={super8Forecast} onBack={() => setView('competitions')} onHome={() => setView('home')} onTournament={() => openCompetition('super-8-permanencia-2026')} />
+    return <Super8Forecast forecast={super8Forecast} onBack={() => navigate({ view: 'competitions' })} onHome={() => navigate({ view: 'home' })} onTournament={() => openCompetition('super-8-permanencia-2026')} />
   }
   if (view === 'season') {
     if (!seasonCompetitions.length) return statusMessage(publicMessage || 'Cargando la temporada…')
@@ -531,14 +557,14 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
       club={seasonClub}
       competitions={seasonCompetitions}
       forecast={forecast}
-      onBack={() => setView(forecast ? 'forecast' : 'competitions')}
-      onHome={() => setView('home')}
+      onBack={() => forecast ? openForecast(forecast.public_key) : navigate({ view: 'competitions' })}
+      onHome={() => navigate({ view: 'home' })}
       onForecast={openForecast}
       onTournament={() => openCompetition('permanencia-2026')}
     />
   }
   if (!report) return <main className="report-status"><p role="status">{message}</p></main>
-  if (catalog && catalog.reports.length > 0 && view === 'home') return <SapaLanding catalog={catalog} tournament={tournament} tournamentCatalog={tournamentCatalog} onOpen={selectReport} onCompetitions={() => setView('competitions')} onForecast={openForecast} />
+  if (catalog && catalog.reports.length > 0 && view === 'home') return <SapaLanding catalog={catalog} tournament={tournament} tournamentCatalog={tournamentCatalog} super8Forecast={super8Forecast} onOpen={selectReport} onCompetitions={() => navigate({ view: 'competitions' })} onForecast={openForecast} />
 
   const players = report.players ?? []
   const keepers = players.filter((player) => player.role === 'goalkeeper')
@@ -571,7 +597,7 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
 
   const officialResult = officialScore(report)
   return <main className="report-shell" aria-labelledby="report-header">
-    <header className="hero"><p className="eyebrow">Informe de partido</p><div className="match-line"><h1 id="report-header">{report.match.home_team} <span>vs</span> {report.match.away_team}</h1>{catalog && catalog.reports.length > 1 && <select aria-label="Seleccionar partido" value={selectedReportKey ?? ''} onChange={(event) => selectReport(event.target.value)}>{catalog.reports.map((entry) => <option key={entry.key} value={entry.key}>{reportLabel(entry)}</option>)}</select>}</div>{officialResult && <p><strong>Resultado oficial: {officialResult.home}–{officialResult.away}</strong> · Video observado: {report.team_summary?.home?.goals ?? 0}–{report.team_summary?.away?.goals ?? 0}</p>}<p>{report.coverage?.label ?? 'Cobertura del análisis no especificada'}</p>{report.coverage?.status === 'partial' && <strong className="coverage-badge">Análisis parcial · sólo períodos cargados</strong>}{report.official_sheet && <a className="official-sheet-link" href={report.official_sheet.href} target="_blank" rel="noreferrer">▣ {report.official_sheet.label}</a>}{report.official_sheet_confirmed && !report.official_sheet && <p className="official-sheet-note">Planilla FEMEBAL confirmada, no publicada.</p>}{report.video && <a className="video-link" href={`https://www.youtube.com/watch?v=${report.video.video_id}`} target="_blank" rel="noreferrer">▶ Abrir video del partido</a>}{catalog && <button className="home-link" onClick={() => setView('home')}>← Todos los partidos</button>}</header>
+    <header className="hero"><p className="eyebrow">Informe de partido</p><div className="match-line"><h1 id="report-header">{report.match.home_team} <span>vs</span> {report.match.away_team}</h1>{catalog && catalog.reports.length > 1 && <select aria-label="Seleccionar partido" value={selectedReportKey ?? ''} onChange={(event) => selectReport(event.target.value)}>{catalog.reports.map((entry) => <option key={entry.key} value={entry.key}>{reportLabel(entry)}</option>)}</select>}</div>{officialResult && <p><strong>Resultado oficial: {officialResult.home}–{officialResult.away}</strong> · Video observado: {report.team_summary?.home?.goals ?? 0}–{report.team_summary?.away?.goals ?? 0}</p>}<p>{report.coverage?.label ?? 'Cobertura del análisis no especificada'}</p>{report.coverage?.status === 'partial' && <strong className="coverage-badge">Análisis parcial · sólo períodos cargados</strong>}{report.official_sheet && <a className="official-sheet-link" href={report.official_sheet.href} target="_blank" rel="noreferrer">▣ {report.official_sheet.label}</a>}{report.official_sheet_confirmed && !report.official_sheet && <p className="official-sheet-note">Planilla FEMEBAL confirmada, no publicada.</p>}{report.video && <a className="video-link" href={`https://www.youtube.com/watch?v=${report.video.video_id}`} target="_blank" rel="noreferrer">▶ Abrir video del partido</a>}{catalog && <button className="home-link" onClick={() => navigate({ view: 'home' })}>← Todos los partidos</button>}</header>
     <TeamDashboard report={report} />
     {report.official_reconciliation.status === 'differences' && <section className="dashboard-section official-reconciliation"><div className="section-heading"><div><p className="eyebrow">Control de fuentes</p><h2>Video y planilla oficial</h2></div><small>El video sostiene la cronología; la planilla oficial confirma las incidencias sin minuto identificado.</small></div><div className="table-wrap"><table className="player-table"><thead><tr><th>Jugador</th><th>Dato</th><th>Video</th><th>Planilla oficial</th></tr></thead><tbody>{report.official_reconciliation.player_differences.map((item) => <tr key={`${item.side}-${item.jersey_number}-${item.metric}`}><td><span className={`team-dot ${item.side}`} /> #{item.jersey_number ?? '—'} {item.player_name}</td><td>{item.metric === 'goals' ? 'Goles' : 'Exclusiones de 2 min'}</td><td>{item.video}</td><td>{item.official}</td></tr>)}</tbody></table></div><p className="official-sheet-note">Las diferencias no se agregan como incidencias al final del partido: no tienen un instante confirmado en el video.</p></section>}
     <PhaseDashboard report={report} selectedBlock={selectedBlock} onSelectBlock={setSelectedBlock} playerSlug={playerSlug} />

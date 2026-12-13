@@ -28,7 +28,12 @@ from app.services.tournament_forecast_service import (
     build_player_match_forecast,
 )
 from app.services.tournament_insights_service import ObservedMatch, club_insights
-from app.services.knockout_forecast_service import KnockoutMatch, build_knockout_forecast
+from app.services.knockout_forecast_service import (
+    BracketMatch,
+    KnockoutMatch,
+    build_bracket_champion_forecast,
+    build_knockout_forecast,
+)
 
 STAGE_ID = int(os.getenv("PUBLIC_TOURNAMENT_STAGE_ID", "9"))
 
@@ -504,12 +509,14 @@ def build_forecast_document(stage_id: int = 9, key: str = FORECAST_KEY) -> dict[
 
 
 def build_super_8_forecast_document() -> dict[str, Any]:
-    """Project the pending Super 8 final from Permanencia and played Super 8 scores.
+    """Project the pending Super 8 final and reconstruct SAPA's pre-match path.
 
     The fixture labels are administrative in a centralised final day, so the
     knockout model removes home-court advantage and exposes an advancement
     probability that splits a regulation draw evenly until FEMEBAL publishes a
-    different tie-break rule.
+    different tie-break rule. Historical probabilities are reconstructed from
+    only the results available before each round; no forecast snapshots were
+    actually captured when those matches were played.
     """
     with SessionLocal() as db:
         super_stage = db.get(TournamentStage, 13)
@@ -528,6 +535,129 @@ def build_super_8_forecast_document() -> dict[str, Any]:
             HistoricalResult(row.home, row.away, row.home_goals, row.away_goals, 15 + row.round_number)
             for row in super_history
         )
+        fixtures_by_round = {
+            round_number: sorted(
+                (item for item in scheduled if item.round.round_number == round_number),
+                key=lambda item: item.match_time or "",
+            )
+            for round_number in (1, 2, 3)
+        }
+        quarterfinals, semifinals = fixtures_by_round[1], fixtures_by_round[2]
+        final_item = next(item for item in fixtures_by_round[3] if "final" in item.match_number_label.casefold() and "third" not in item.match_number_label.casefold())
+        qf_winner_to_key: dict[str, str] = {}
+        for item in quarterfinals:
+            _, _, home_score, away_score = _fixture_state(db, item)
+            if home_score is not None and away_score is not None and home_score != away_score:
+                winner = _club_name(item.home_registration) if home_score > away_score else _club_name(item.away_registration)
+                qf_winner_to_key[winner] = item.match_number_label
+
+        # FEMEBAL's actual bracket pairs QF2/QF1 and QF3/QF4 in the semifinals.
+        # Map these paths from the completed semifinal participants, never by
+        # club-name chronology or by guessing a seed.
+        semifinal_sources: dict[str, tuple[str, str]] = {}
+        for item in semifinals:
+            home = _club_name(item.home_registration)
+            away = _club_name(item.away_registration)
+            if home not in qf_winner_to_key or away not in qf_winner_to_key:
+                raise ValueError(f"Cannot bind Super 8 semifinal to observed quarter-final winners: {item.match_number_label}")
+            semifinal_sources[item.match_number_label] = (qf_winner_to_key[home], qf_winner_to_key[away])
+
+        semifinal_winner_to_key: dict[str, str] = {}
+        for item in semifinals:
+            _, _, home_score, away_score = _fixture_state(db, item)
+            if home_score is not None and away_score is not None and home_score != away_score:
+                winner = _club_name(item.home_registration) if home_score > away_score else _club_name(item.away_registration)
+                semifinal_winner_to_key[winner] = item.match_number_label
+        final_home = _club_name(final_item.home_registration)
+        final_away = _club_name(final_item.away_registration)
+        if final_home not in semifinal_winner_to_key or final_away not in semifinal_winner_to_key:
+            raise ValueError("Cannot bind Super 8 final to observed semifinal winners")
+
+        quarterfinal_nodes = [
+            BracketMatch(
+                key=item.match_number_label,
+                round_number=1,
+                home=_club_name(item.home_registration),
+                away=_club_name(item.away_registration),
+            )
+            for item in quarterfinals
+        ]
+        semifinal_nodes = [
+            BracketMatch(
+                key=item.match_number_label,
+                round_number=2,
+                home_source=("winner", semifinal_sources[item.match_number_label][0]),
+                away_source=("winner", semifinal_sources[item.match_number_label][1]),
+            )
+            for item in semifinals
+        ]
+        final_node = BracketMatch(
+            key=final_item.match_number_label,
+            round_number=3,
+            home_source=("winner", semifinal_winner_to_key[final_home]),
+            away_source=("winner", semifinal_winner_to_key[final_away]),
+        )
+        opening_champion = build_bracket_champion_forecast(
+            teams, base_history, [*quarterfinal_nodes, *semifinal_nodes, final_node], final_node.key,
+        )
+        semifinal_history = base_history + [
+            HistoricalResult(row.home, row.away, row.home_goals, row.away_goals, 15 + row.round_number)
+            for row in super_history if row.round_number == 1
+        ]
+        semifinal_champion = build_bracket_champion_forecast(
+            teams,
+            semifinal_history,
+            [
+                BracketMatch(
+                    key=item.match_number_label,
+                    round_number=2,
+                    home=_club_name(item.home_registration),
+                    away=_club_name(item.away_registration),
+                )
+                for item in semifinals
+            ] + [final_node],
+            final_node.key,
+        )
+
+        sapa_journey = []
+        for item in scheduled:
+            home, away = _club_name(item.home_registration), _club_name(item.away_registration)
+            if not (_is_sapa(home) or _is_sapa(away)):
+                continue
+            before_round = [
+                HistoricalResult(row.home, row.away, row.home_goals, row.away_goals, 15 + row.round_number)
+                for row in super_history if row.round_number < item.round.round_number
+            ]
+            as_of_history = base_history + before_round
+            match_projection = build_knockout_forecast(
+                teams,
+                as_of_history,
+                [KnockoutMatch(item.match_number_label, item.round.round_number, item.scheduled_date.isoformat() if item.scheduled_date else None, home, away)],
+            )
+            projected_fixture = match_projection["fixtures"][0]
+            sapa_home = _is_sapa(home)
+            _, _, home_score, away_score = _fixture_state(db, item)
+            if item.round.round_number == 1:
+                title_probability_before = next((row["champion_probability"] for row in opening_champion if _is_sapa(row["club"])), 0.0)
+            elif item.round.round_number == 2:
+                title_probability_before = next((row["champion_probability"] for row in semifinal_champion if _is_sapa(row["club"])), 0.0)
+            else:
+                title_probability_before = (projected_fixture["home_advance_probability"] if sapa_home else projected_fixture["away_advance_probability"])
+            sapa_journey.append({
+                "round": item.round.round_number,
+                "stage": {1: "Cuartos de final", 2: "Semifinal", 3: "Final"}.get(item.round.round_number, "Llave"),
+                "date": item.scheduled_date.isoformat() if item.scheduled_date else None,
+                "opponent": away if sapa_home else home,
+                "sapa_location": "home" if sapa_home else "away",
+                "home": home,
+                "away": away,
+                "home_goals": home_score,
+                "away_goals": away_score,
+                "sapa_advance_probability_before": projected_fixture["home_advance_probability"] if sapa_home else projected_fixture["away_advance_probability"],
+                "regulation_draw_probability_before": projected_fixture["draw_probability"],
+                "sapa_champion_probability_before": title_probability_before,
+                "forecast_status": "upcoming" if home_score is None or away_score is None else "reconstructed",
+            })
         pending = []
         for item in scheduled:
             _, _, home_score, away_score = _fixture_state(db, item)
@@ -552,9 +682,11 @@ def build_super_8_forecast_document() -> dict[str, Any]:
         "updated_at": date.today().isoformat(),
         "coverage": coverage,
         "sapa_champion_probability": next((row["champion_probability"] for row in forecast["teams"] if _is_sapa(row["club"])), 0.0),
+        "opening_champion_probability": next((row["champion_probability"] for row in opening_champion if _is_sapa(row["club"])), 0.0),
+        "journey": sapa_journey,
         "teams": forecast["teams"],
         "fixtures": forecast["fixtures"],
-        "disclosure": "Estimación estadística, no garantía. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada.",
+        "disclosure": "Pronóstico estadístico, no garantía. Los porcentajes anteriores se reconstruyeron con los resultados disponibles antes de cada ronda; no son capturas guardadas en esas fechas. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada.",
     }
 
 

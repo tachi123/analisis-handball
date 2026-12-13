@@ -16,7 +16,7 @@ export function Competitions({ catalog, onOpen, onForecast, onHome }: {
       <p>Resultados y estadísticas derivados de las planillas cargadas.</p>
       <div className="hero-actions">
         <button className="home-link" onClick={onHome}>← Inicio</button>
-        {forecastEntry && <button className="home-link" onClick={() => onForecast(forecastEntry.key)}>Pronóstico de cierre →</button>}
+        {forecastEntry && <button className="home-link" onClick={() => onForecast(forecastEntry.key)}>{forecastEntry.key === 'super-8-permanencia-2026' ? 'Pronóstico de la final →' : 'Pronóstico de cierre →'}</button>}
       </div>
     </header>
 
