@@ -317,7 +317,7 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
 
   useEffect(() => {
     let active = true
-    fetch('reports.json')
+    fetch('reports.json', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data) => {
         const decoded = decodePublicReportCatalog(data)
@@ -354,7 +354,7 @@ const [selectedIncidentRef, setSelectedIncidentRef] = useState<{ reference: stri
     const file = selectedReportKey ? reportFileName(selectedReportKey) : 'report.json'
     setReport(null)
     setMessage('Cargando informe público…')
-    fetch(file)
+    fetch(file, { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data) => {
         if (!active) return

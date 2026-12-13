@@ -1,0 +1,3091 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "schema_version": 1,
+      "sha256": "24e85a5489592bdaa584819c14206b6194fb492355a7b3129005fad1bca5c862",
+      "source_path": "46c7ff878f75518e.pdf",
+      "duplicate_aliases": [],
+      "page_count": 2,
+      "fields": {
+        "venue": {
+          "value": "Hurlingham",
+          "raw": "Jugado en:\nHurlingham",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": "Mun. Hurlingham Principal",
+          "raw": "Cancha:\nMun. Hurlingham Principal",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Cancha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "date": {
+          "value": "2026-12-08",
+          "raw": "Fecha:\n2026-12-08",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "16:15",
+          "raw": "Hora:\n16:15:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "C.A. Lanús C",
+          "raw": "Equip o local\n30\nC.A. Lanús C",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "S.A.G. Polvorines D",
+          "raw": "Equipo visitante\n19\nS.A.G. Polvorines D",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 30,
+          "raw": "Equip o local\n30\nC.A. Lanús C",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 19,
+          "raw": "Equipo visitante\n19\nS.A.G. Polvorines D",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 2,
+            "name": "Guccione, Nicolas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Ayala, Axel Tomas Gabr",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 5,
+            "name": "Vazquez, Leonardo Ariel",
+            "goals": 7,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Chena Ponce, Manuel Alberto",
+            "goals": 8,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Gagliardi, Juan Franco",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Szymborski, Ignacio",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 14,
+            "name": "Szymborski, Lautaro",
+            "goals": 5,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "Barreto, Mariano Nicolas",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 18,
+            "name": "Moreira, Adrian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 20,
+            "name": "Siesicki, Ivan Ariel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 22,
+            "name": "Cabelli, Lautaro Agustin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 23,
+            "name": "Aguilar, Tomas Agustin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 24,
+            "name": "Gazco, Julian",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 44,
+            "name": "Damonte, Esteban Leonel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 66,
+            "name": "Siesicki, David Emmanuel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 95,
+            "name": "Diaz, Enrique Adrian",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 1,
+            "name": "Paredes Alvarez, Claudio Mauri...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 1,
+            "blue": 1,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Aveiro Ortega, Gustavo Daniel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Pesce, Pablo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 8,
+            "name": "Ruiz, Juan Agustin",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Navarro, Jonatan Gonzalo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Echeverria, Juan Pablo",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Mangini, Nicolas Ezequie",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Ruzzante, Ivan Andres",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "De Sousa Goncalves, Fernand...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Linares, Nahuel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 20,
+            "name": "Rodriguez, Pablo Ignacio",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 27,
+            "name": "Martinez, Francisco Tomas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 56,
+            "name": "Bertuleit, Tomas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 57,
+            "name": "Durruty, Julio Martin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 79,
+            "name": "Perello, Diego Martin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 91,
+            "name": "Garcia Cupido, Sebastian",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": [
+        "multi-page"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "sha256": "51223ca917909c1d8bcb31869fe1084a4d4da3fd38f3142cb75fc6b9413b5ad2",
+      "source_path": "3ecb6fb2706f710c.pdf",
+      "duplicate_aliases": [],
+      "page_count": 1,
+      "fields": {
+        "venue": {
+          "value": "Vicente Lopez",
+          "raw": "Jugado en:\nVicente Lopez",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "court is missing in labelled source blocks"
+          ]
+        },
+        "date": {
+          "value": "2026-12-06",
+          "raw": "Fecha:\n2026-12-06",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "19:45",
+          "raw": "Hora:\n19:45:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "Municipalidad de Vicente López C",
+          "raw": "20 22\nMunicipalidad de S.A.G. Polvorines D\nVicente López C",
+          "source": {
+            "page": 1,
+            "table": null,
+            "label": "Equip o local / Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "S.A.G. Polvorines D",
+          "raw": "Equipo visitante\n22\nS.A.G. Polvorines D",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 20,
+          "raw": "Equip o local\n20\nMunicipalidad de\nVicente López C",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 22,
+          "raw": "Equipo visitante\n22\nS.A.G. Polvorines D",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 5,
+            "name": "Hurwitz, Agustin",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Vieyra, Federico Matias",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Vieyra, Gonzalo Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "D'Angelo, Martin Alejandro",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 18,
+            "name": "Gobbi, Ignacio",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 20,
+            "name": "Naser, Adrian Aalejandro",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 23,
+            "name": "Vieyra, Marcelo A.",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 37,
+            "name": "Hails, Martin",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 49,
+            "name": "Sanchez, Javier Raul",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 64,
+            "name": "Della Giustina, Nicolas Gaston",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 78,
+            "name": "Carrascosa, Joaquin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 83,
+            "name": "Saccomanno, Fernando Nicola...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 87,
+            "name": "Hafford Diciano, Ignacio Eduard...",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 91,
+            "name": "Pascual, Angel Julian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 96,
+            "name": "Irigoy, Juan Martin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 97,
+            "name": "Cappelletti, Leonardo Hector",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 1,
+            "name": "Paredes Alvarez, Claudio Mauri...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Aveiro Ortega, Gustavo Daniel",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Pesce, Pablo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 8,
+            "name": "Ruiz, Juan Agustin",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Navarro, Jonatan Gonzalo",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Echeverria, Juan Pablo",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Mangini, Nicolas Ezequie",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Ruzzante, Ivan Andres",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "De Sousa Goncalves, Fernand...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Linares, Nahuel",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 20,
+            "name": "Rodriguez, Pablo Ignacio",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 27,
+            "name": "Martinez, Francisco Tomas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 56,
+            "name": "Bertuleit, Tomas",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 57,
+            "name": "Durruty, Julio Martin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 79,
+            "name": "Perello, Diego Martin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 91,
+            "name": "Garcia Cupido, Sebastian",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": [
+        "missing-court"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "sha256": "8d44423659906cb4b2b9395426e17ff6baf9bd7a4ce9ae7bb8e731fc85cff55e",
+      "source_path": "afa6aeb95405bdaf.pdf",
+      "duplicate_aliases": [],
+      "page_count": 1,
+      "fields": {
+        "venue": {
+          "value": "Hurlingham",
+          "raw": "Jugado en:\nHurlingham",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": "Mun. Hurlingham Principal",
+          "raw": "Cancha:\nMun. Hurlingham Principal",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Cancha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "date": {
+          "value": "2026-12-08",
+          "raw": "Fecha:\n2026-12-08",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "14:30",
+          "raw": "Hora:\n14:30:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "Palermo Handball",
+          "raw": "Equip o local\n28\nPalermo Handball",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "S.A.P.A.",
+          "raw": "Equipo visitante\n31\nS.A.P.A.",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 28,
+          "raw": "Equip o local\n28\nPalermo Handball",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 31,
+          "raw": "Equipo visitante\n31\nS.A.P.A.",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 2,
+            "name": "Otegui, Juan",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 3,
+            "name": "Viggiano, Valentin Nicolas",
+            "goals": 7,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Alonso, Julian",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 5,
+            "name": "Gimenez Asciutto, Mateo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Innella, Gaston",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 8,
+            "name": "Romero, Elias Josue",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 9,
+            "name": "Canderan Bartolotta, Matias Jo...",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Gigante, Roberto Juan",
+            "goals": 1,
+            "yellow": 1,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Allerborn, Joaquin",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 14,
+            "name": "Natalini Campos, Lucas Adrian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Borrelli, Matias Exequiel Tomas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "Lovera, Alan Jorge Leonel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Murino, Lautaro Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 18,
+            "name": "Perez, Gaston",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 53,
+            "name": "Ibarra, Steven Yoel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 71,
+            "name": "Reverter, Felipe",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 1,
+            "name": "Ramirez Lorca, Jaime Nahuel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Mollo Skripnik Strelecki, Juan Ig...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Gonzalez, Ezequiel Matias",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Sarrailh, Pablo Eduardo",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Ramirez, Nicolas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 21,
+            "name": "Romanello, Martin Esteban",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 23,
+            "name": "Ruano, Matheo",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 27,
+            "name": "Grisolia, Geronimo Gabriel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 33,
+            "name": "Correa, Marcos Isauro",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 38,
+            "name": "Delpieri, Mateo",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 43,
+            "name": "Peralta, Juan Ignacio",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 66,
+            "name": "Chavez, Alexis Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 80,
+            "name": "Ramirez, Gaston",
+            "goals": 7,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 87,
+            "name": "Mollo Skripnik Strelecki, Lucian...",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 97,
+            "name": "Ferrari, Jonas Horacio",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 98,
+            "name": "Romero Boeris, Sebastian",
+            "goals": 6,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": []
+    },
+    {
+      "schema_version": 1,
+      "sha256": "9f5bfd5d0938b20ffb52261b225fc177bafe57552e71521f0a7097bb58208c57",
+      "source_path": "47e19fcc38f381b9.pdf",
+      "duplicate_aliases": [],
+      "page_count": 1,
+      "fields": {
+        "venue": {
+          "value": "Vicente Lopez",
+          "raw": "Jugado en:\nVicente Lopez",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "court is missing in labelled source blocks"
+          ]
+        },
+        "date": {
+          "value": "2026-12-06",
+          "raw": "Fecha:\n2026-12-06",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "16:15",
+          "raw": "Hora:\n16:15:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "Palermo Handball",
+          "raw": "Equip o local\n32\nPalermo Handball",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "C.A. Banfield B",
+          "raw": "Equipo visitante\n26\nC.A. Banfield B",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 32,
+          "raw": "Equip o local\n32\nPalermo Handball",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 26,
+          "raw": "Equipo visitante\n26\nC.A. Banfield B",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 2,
+            "name": "Otegui, Juan",
+            "goals": 7,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 3,
+            "name": "Viggiano, Valentin Nicolas",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Alonso, Julian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 5,
+            "name": "Gimenez Asciutto, Mateo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Blason, Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Innella, Gaston",
+            "goals": 9,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 9,
+            "name": "Canderan Bartolotta, Matias Jo...",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Gigante, Roberto Juan",
+            "goals": 0,
+            "yellow": 1,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Allerborn, Joaquin",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 14,
+            "name": "Natalini Campos, Lucas Adrian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Borrelli, Matias Exequiel Tomas",
+            "goals": 1,
+            "yellow": 1,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "Lovera, Alan Jorge Leonel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Murino, Lautaro Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 18,
+            "name": "Perez, Gaston",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 53,
+            "name": "Ibarra, Steven Yoel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 71,
+            "name": "Reverter, Felipe",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 8,
+            "name": "De Lorenzo, Matias Nicolas",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 9,
+            "name": "Nunez, Rodrigo",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Ledesma Flores, Patricio Silvan...",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Petrovic, Joaquin Elias",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Galarza, Franco Agustin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 18,
+            "name": "Rodriguez, Tomas Emanuel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 21,
+            "name": "Ruiz Diaz, Santiago",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 27,
+            "name": "Brizuela, Lucio Nicolas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 30,
+            "name": "Gonzalez, Julian Gabriel",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 32,
+            "name": "Badaracco Carola, Fabio Nahu...",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 33,
+            "name": "Senaris, Tomas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 45,
+            "name": "Maldonado, Joel Agustin",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 48,
+            "name": "Rodriguez, Lautaro Tomas",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 61,
+            "name": "Cafferata, Santiago Damian",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 66,
+            "name": "Verrina Balda, Faustino",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 70,
+            "name": "Sommer, Martin",
+            "goals": 7,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": [
+        "missing-court"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "sha256": "bc3148a9f570bcf4204de85d0773ceb6d98fa28a9512c9584a3795fe28b90326",
+      "source_path": "143da7e82fe0ea71.pdf",
+      "duplicate_aliases": [],
+      "page_count": 1,
+      "fields": {
+        "venue": {
+          "value": "Vicente Lopez",
+          "raw": "Jugado en:\nVicente Lopez",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "court is missing in labelled source blocks"
+          ]
+        },
+        "date": {
+          "value": "2026-12-06",
+          "raw": "Fecha:\n2026-12-06",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "14:30",
+          "raw": "Hora:\n14:30:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "S.A.P.A.",
+          "raw": "Equip o local\n33\nS.A.P.A.",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "Municipalidad de Pilar",
+          "raw": "Equipo visitante\n24\nMunicipalidad de Pilar",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 33,
+          "raw": "Equip o local\n33\nS.A.P.A.",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 24,
+          "raw": "Equipo visitante\n24\nMunicipalidad de Pilar",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 1,
+            "name": "Ramirez Lorca, Jaime Nahuel",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Gonzalez, Ezequiel Matias",
+            "goals": 0,
+            "yellow": 1,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Sarrailh, Pablo Eduardo",
+            "goals": 5,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 13,
+            "name": "Ramirez, Nicolas",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Martinez, Milo Ulises",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 21,
+            "name": "Romanello, Martin Esteban",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 24,
+            "name": "Mollo Skripnik Strelecki, Juan Ig...",
+            "goals": 1,
+            "yellow": 1,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 27,
+            "name": "Grisolia, Geronimo Gabriel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 33,
+            "name": "Correa, Marcos Isauro",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 38,
+            "name": "Delpieri, Mateo",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 76,
+            "name": "Gayoso Silva, Michel Javier",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 77,
+            "name": "Ruano, Matheo",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 80,
+            "name": "Ramirez, Gaston",
+            "goals": 4,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 87,
+            "name": "Mollo Skripnik Strelecki, Lucian...",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 97,
+            "name": "Ferrari, Jonas Horacio",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 98,
+            "name": "Romero Boeris, Sebastian",
+            "goals": 8,
+            "yellow": 0,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 1,
+            "name": "Fernandez, Eduardo Ismael",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 5,
+            "name": "Cordoba, Maximiliano Fabian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Inofre, Facundo Joel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Roldan, Facundo Carlos",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 9,
+            "name": "Vergara, Braian Ezequiel",
+            "goals": 3,
+            "yellow": 1,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Saune, Francisco Javier",
+            "goals": 6,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 11,
+            "name": "Paturlanne, Mateo Santino",
+            "goals": 5,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 14,
+            "name": "Gimenez Correa, Juan Cruz",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 21,
+            "name": "Rogers Ford, Joaquin Alejandr...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 23,
+            "name": "Mastinu, Martin Nicolas",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 37,
+            "name": "Ramos, Lautaro Manuel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 44,
+            "name": "Roldan, Diego Tomas",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 47,
+            "name": "Ferreyra De La Cruz, Gonzalo",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 64,
+            "name": "Morello, Santiago",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": [
+        "missing-court"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "sha256": "d0b0f5e80615c0f194cdcea41ae9b980e2fb6a4ae61a54d90140d0396aae25d7",
+      "source_path": "7fe2a37345cbc688.pdf",
+      "duplicate_aliases": [],
+      "page_count": 1,
+      "fields": {
+        "venue": {
+          "value": "Vicente Lopez",
+          "raw": "Jugado en:\nVicente Lopez",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Jugado en:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "court": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "court is missing in labelled source blocks"
+          ]
+        },
+        "date": {
+          "value": "2026-12-06",
+          "raw": "Fecha:\n2026-12-06",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Fecha:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "time": {
+          "value": "18:00",
+          "raw": "Hora:\n18:00:00",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Hora:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "category": {
+          "value": "Mayores - 3º División",
+          "raw": "Categoria - Division:\nMayores - 3º División",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Categoria - Division:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "match_number": {
+          "value": "0",
+          "raw": "Partido:\n0",
+          "source": {
+            "page": 1,
+            "table": 0,
+            "label": "Partido:"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "tournament": {
+          "value": null,
+          "raw": null,
+          "source": null,
+          "confidence": "unresolved",
+          "warnings": [
+            "tournament is missing in labelled source blocks"
+          ]
+        },
+        "home_name": {
+          "value": "C.A. Lanús C",
+          "raw": "Equip o local\n30\nC.A. Lanús C",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_name": {
+          "value": "Muñiz Handball B",
+          "raw": "Equipo visitante\n27\nMuñiz Handball B",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "home_score": {
+          "value": 30,
+          "raw": "Equip o local\n30\nC.A. Lanús C",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equip o local"
+          },
+          "confidence": "high",
+          "warnings": []
+        },
+        "away_score": {
+          "value": 27,
+          "raw": "Equipo visitante\n27\nMuñiz Handball B",
+          "source": {
+            "page": 1,
+            "table": 1,
+            "label": "Equipo visitante"
+          },
+          "confidence": "high",
+          "warnings": []
+        }
+      },
+      "rosters": {
+        "local": [
+          {
+            "number": 2,
+            "name": "Guccione, Nicolas",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 4,
+            "name": "Ayala, Axel Tomas Gabr",
+            "goals": 5,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 5,
+            "name": "Vazquez, Leonardo Ariel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Chena Ponce, Manuel Alberto",
+            "goals": 6,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 7,
+            "name": "Gagliardi, Juan Franco",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Szymborski, Ignacio",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 14,
+            "name": "Szymborski, Lautaro",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 16,
+            "name": "Barreto, Mariano Nicolas",
+            "goals": 10,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 20,
+            "name": "Siesicki, Ivan Ariel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 22,
+            "name": "Cabelli, Lautaro Agustin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 23,
+            "name": "Aguilar, Tomas Agustin",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 24,
+            "name": "Gazco, Julian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 33,
+            "name": "Rosemburg, Gabriel Jesus",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 44,
+            "name": "Damonte, Esteban Leonel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 66,
+            "name": "Siesicki, David Emmanuel",
+            "goals": 0,
+            "yellow": 1,
+            "two_min": 2,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 95,
+            "name": "Diaz, Enrique Adrian",
+            "goals": 3,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ],
+        "visitante": [
+          {
+            "number": 3,
+            "name": "Acevedo, Ruben Oscar",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 6,
+            "name": "Kinder, Gonzalo Sebastian",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 8,
+            "name": "Gomez, Enzo Ivan",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 10,
+            "name": "Catini, Bautista",
+            "goals": 8,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 15,
+            "name": "Gomez Martino, Mateo Maximili...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 17,
+            "name": "Tobares, Lisandro Joaquin",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 22,
+            "name": "Brizuela, Lucas Federico",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 1,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 25,
+            "name": "Magallan, Gonzalo Hernan",
+            "goals": 11,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 33,
+            "name": "Arreigada, Francisco Valen",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 44,
+            "name": "Rafael, Manuel Jose",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 64,
+            "name": "Schletter, Matias",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 75,
+            "name": "Gaud, Lautaro Nahuel",
+            "goals": 1,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 77,
+            "name": "Rojas, Dante Lihuen",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 80,
+            "name": "Benitez, Francisco Ezequiel",
+            "goals": 2,
+            "yellow": 0,
+            "two_min": 0,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          },
+          {
+            "number": 90,
+            "name": "Herrera Quintiero, Lucas Agusti...",
+            "goals": 0,
+            "yellow": 0,
+            "two_min": 1,
+            "red": 0,
+            "blue": 0,
+            "source": {
+              "page": 1
+            }
+          }
+        ]
+      },
+      "parse_error": null,
+      "quality_flags": [
+        "missing-court"
+      ]
+    }
+  ]
+}

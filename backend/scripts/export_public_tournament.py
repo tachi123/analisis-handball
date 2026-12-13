@@ -28,6 +28,7 @@ from app.services.tournament_forecast_service import (
     build_player_match_forecast,
 )
 from app.services.tournament_insights_service import ObservedMatch, club_insights
+from app.services.knockout_forecast_service import KnockoutMatch, build_knockout_forecast
 
 STAGE_ID = int(os.getenv("PUBLIC_TOURNAMENT_STAGE_ID", "9"))
 
@@ -35,6 +36,7 @@ PUBLIC_COMPETITIONS: tuple[dict[str, Any], ...] = (
     {"key": "permanencia-2026", "stage_id": 9, "label": "Permanencia 2026", "competition": "Permanencia 2026", "zone": None},
     {"key": "apertura-zona-a-2026", "stage_id": 8, "label": "Apertura 2026 · Zona A", "competition": "Apertura 2026", "zone": "A"},
     {"key": "apertura-zona-b-2026", "stage_id": 11, "label": "Apertura 2026 · Zona B", "competition": "Apertura 2026", "zone": "B"},
+    {"key": "super-8-permanencia-2026", "stage_id": 13, "label": "Super 8 · Permanencia 2026", "competition": "Super 8 Permanencia 2026", "zone": None, "format": "knockout"},
 )
 FORECAST_KEY = "permanencia-2026"
 FORECAST_ARCHIVES_DIR = Path(__file__).resolve().parents[1] / "config" / "public_forecast_archives"
@@ -498,6 +500,61 @@ def build_forecast_document(stage_id: int = 9, key: str = FORECAST_KEY) -> dict[
     }
 
 
+def build_super_8_forecast_document() -> dict[str, Any]:
+    """Project the pending Super 8 final from Permanencia and played Super 8 scores.
+
+    The fixture labels are administrative in a centralised final day, so the
+    knockout model removes home-court advantage and exposes an advancement
+    probability that splits a regulation draw evenly until FEMEBAL publishes a
+    different tie-break rule.
+    """
+    with SessionLocal() as db:
+        super_stage = db.get(TournamentStage, 13)
+        if super_stage is None:
+            raise ValueError("Super 8 stage 13 not found")
+        base_history = _observed_matches(db, 9)
+        super_history = _observed_matches(db, 13)
+        scheduled = sorted(super_stage.scheduled_matches, key=lambda item: (item.round.round_number, item.match_time or ""))
+        teams = sorted({_club_name(item.home_registration) for item in scheduled} | {_club_name(item.away_registration) for item in scheduled})
+        history = [
+            HistoricalResult(row.home, row.away, row.home_goals, row.away_goals, row.round_number)
+            for row in base_history
+        ]
+        # Continue recency after the completed regular phase without mutating it.
+        history.extend(
+            HistoricalResult(row.home, row.away, row.home_goals, row.away_goals, 15 + row.round_number)
+            for row in super_history
+        )
+        pending = []
+        for item in scheduled:
+            _, _, home_score, away_score = _fixture_state(db, item)
+            if home_score is None or away_score is None:
+                pending.append(KnockoutMatch(
+                    key=item.match_number_label,
+                    round_number=item.round.round_number,
+                    date=item.scheduled_date.isoformat() if item.scheduled_date else None,
+                    home=_club_name(item.home_registration),
+                    away=_club_name(item.away_registration),
+                ))
+        coverage = _coverage_rows(db, 13)
+        tournament = super_stage.name
+        season = super_stage.season.year
+    forecast = build_knockout_forecast(teams, history, pending)
+    return {
+        "schema_version": "knockout-forecast-v1",
+        "public_key": "super-8-permanencia-2026",
+        "competition": "Super 8 Permanencia 2026",
+        "tournament": tournament,
+        "season": season,
+        "updated_at": date.today().isoformat(),
+        "coverage": coverage,
+        "sapa_champion_probability": next((row["champion_probability"] for row in forecast["teams"] if _is_sapa(row["club"])), 0.0),
+        "teams": forecast["teams"],
+        "fixtures": forecast["fixtures"],
+        "disclosure": "Estimación estadística, no garantía. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada.",
+    }
+
+
 def _sapa_summary(document: dict[str, Any]) -> dict[str, Any] | None:
     row = next((item for item in document["standings"] if _is_sapa(item["club"])), None)
     if row is None:
@@ -518,7 +575,7 @@ def _next_sapa_match(document: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _catalog_entry(document: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
-    has_forecast = document["public_key"] == FORECAST_KEY
+    has_forecast = document["public_key"] in {FORECAST_KEY, "super-8-permanencia-2026"}
     return {
         "key": document["public_key"],
         "label": entry["label"],
@@ -530,7 +587,7 @@ def _catalog_entry(document: dict[str, Any], entry: dict[str, Any]) -> dict[str,
         "updated_at": document["updated_at"],
         "file": f"tournament_{document['public_key']}.json",
         "forecast_file": f"forecast_{document['public_key']}.json" if has_forecast else None,
-        "summary": {"sapa": _sapa_summary(document)},
+        "summary": {"sapa": None if entry.get("format") == "knockout" else _sapa_summary(document)},
         "next_match": _next_sapa_match(document),
     }
 

@@ -39,7 +39,8 @@ def build_knockout_forecast(
     """
     if not teams or not matches:
         return {"simulations": simulations, "teams": [], "fixtures": []}
-    model = replace(_fit_goal_model(teams, history), home_advantage=0.0)
+    model_teams = sorted(set(teams) | {match.home for match in history} | {match.away for match in history})
+    model = replace(_fit_goal_model(model_teams, history), home_advantage=0.0)
     fixture_models = []
     for match in matches:
         home_mean, away_mean = _expected_goals(match.home, match.away, model)

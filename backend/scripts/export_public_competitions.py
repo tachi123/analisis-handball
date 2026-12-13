@@ -11,7 +11,7 @@ import json
 import os
 from pathlib import Path
 
-from scripts.export_public_tournament import build_public_competitions, build_public_tournament
+from scripts.export_public_tournament import build_public_competitions, build_public_tournament, build_super_8_forecast_document
 
 
 def _write(path: Path, document: dict) -> None:
@@ -25,11 +25,12 @@ def main() -> None:
     for key, document in documents.items():
         _write(output / f"tournament_{key}.json", document)
     _write(output / "forecast_permanencia-2026.json", forecast)
+    _write(output / "forecast_super-8-permanencia-2026.json", build_super_8_forecast_document())
     _write(output / "tournaments.json", catalog)
     _write(output / "tournament.json", build_public_tournament(9))
     print(
         f"wrote {len(catalog['tournaments'])} tournament cards, "
-        f"{len(documents)} tournament artifacts, 1 forecast, "
+        f"{len(documents)} tournament artifacts, 2 forecasts, "
         f"and the legacy tournament.json -> {output}"
     )
 
