@@ -1,0 +1,38 @@
+{
+  "source": {
+    "label": "FEMEBAL Super 8 3ª División Caballeros Zona Permanencia · evidencia provista por el analista",
+    "captured_at": "2026-12-13"
+  },
+  "stage": {
+    "season": 2026,
+    "name": "Super 8 Permanencia 2026 3ªM",
+    "category": "Mayores",
+    "division": "3ª División",
+    "gender": "Masculino"
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "entries": [
+        {"kind": "match", "entry_key": "super8-2026-qf-1", "fixture_key": "super8:2026:qf:1", "home": {"club": "S.A.P.A.", "variant": null}, "away": {"club": "Municipalidad de Pilar", "variant": null}, "date": "2026-12-06", "time": "14:30", "result": {"home": 33, "away": 24, "status": "reported"}},
+        {"kind": "match", "entry_key": "super8-2026-qf-2", "fixture_key": "super8:2026:qf:2", "home": {"club": "Palermo Handball", "variant": null}, "away": {"club": "Banfield", "variant": "B"}, "date": "2026-12-06", "time": "16:15", "result": {"home": 32, "away": 26, "status": "reported"}},
+        {"kind": "match", "entry_key": "super8-2026-qf-3", "fixture_key": "super8:2026:qf:3", "home": {"club": "Lanús", "variant": "C"}, "away": {"club": "Muñiz Handball", "variant": "B"}, "date": "2026-12-06", "time": "18:00", "result": {"home": 30, "away": 27, "status": "reported"}},
+        {"kind": "match", "entry_key": "super8-2026-qf-4", "fixture_key": "super8:2026:qf:4", "home": {"club": "Municipalidad de Vicente López", "variant": "C"}, "away": {"club": "S.A.G. Polvorines", "variant": "D"}, "date": "2026-12-06", "time": "19:45", "result": {"home": 20, "away": 22, "status": "reported"}}
+      ]
+    },
+    {
+      "number": 2,
+      "entries": [
+        {"kind": "match", "entry_key": "super8-2026-sf-1", "fixture_key": "super8:2026:sf:1", "home": {"club": "Palermo Handball", "variant": null}, "away": {"club": "S.A.P.A.", "variant": null}, "date": "2026-12-08", "time": "14:30", "result": {"home": 28, "away": 31, "status": "reported"}},
+        {"kind": "match", "entry_key": "super8-2026-sf-2", "fixture_key": "super8:2026:sf:2", "home": {"club": "Lanús", "variant": "C"}, "away": {"club": "S.A.G. Polvorines", "variant": "D"}, "date": "2026-12-08", "time": "16:15", "result": {"home": 30, "away": 19, "status": "reported"}}
+      ]
+    },
+    {
+      "number": 3,
+      "entries": [
+        {"kind": "match", "entry_key": "super8-2026-third-place", "fixture_key": "super8:2026:third-place", "home": {"club": "S.A.G. Polvorines", "variant": "D"}, "away": {"club": "Palermo Handball", "variant": null}, "date": "2026-12-13", "time": "14:30"},
+        {"kind": "match", "entry_key": "super8-2026-final", "fixture_key": "super8:2026:final", "home": {"club": "Lanús", "variant": "C"}, "away": {"club": "S.A.P.A.", "variant": null}, "date": "2026-12-13", "time": "16:15"}
+      ]
+    }
+  ]
+}

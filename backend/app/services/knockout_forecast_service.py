@@ -1,0 +1,81 @@
+"""Privacy-safe probability primitives for a single-elimination bracket."""
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+from random import Random
+from typing import Any
+
+from .tournament_forecast_service import (
+    HistoricalResult,
+    _expected_goals,
+    _fit_goal_model,
+    _outcome_probabilities,
+    _poisson_cdf,
+    _sample_score,
+)
+
+
+@dataclass(frozen=True)
+class KnockoutMatch:
+    key: str
+    round_number: int
+    date: str | None
+    home: str
+    away: str
+
+
+def build_knockout_forecast(
+    teams: list[str],
+    history: list[HistoricalResult],
+    matches: list[KnockoutMatch],
+    *,
+    simulations: int = 20_000,
+    seed: int = 20261213,
+) -> dict[str, Any]:
+    """Project a known bracket without treating its administrative home side as home court.
+
+    Tied regulation scores advance by an even draw. This is explicit uncertainty
+    rather than an invented claim about the tournament's tie-break regulation.
+    """
+    if not teams or not matches:
+        return {"simulations": simulations, "teams": [], "fixtures": []}
+    model = replace(_fit_goal_model(teams, history), home_advantage=0.0)
+    fixture_models = []
+    for match in matches:
+        home_mean, away_mean = _expected_goals(match.home, match.away, model)
+        # The Super 8 is played in one venue; the tracker local/visitor labels
+        # must not manufacture a home-court advantage.
+        fixture_models.append((match, _poisson_cdf(home_mean), _poisson_cdf(away_mean), _outcome_probabilities(home_mean, away_mean)))
+
+    champion = {team: 0 for team in teams}
+    rng = Random(seed)
+    for _ in range(simulations):
+        winners: dict[str, str] = {}
+        for match, home_cdf, away_cdf, _ in fixture_models:
+            home_goals, away_goals = _sample_score(home_cdf, rng), _sample_score(away_cdf, rng)
+            winners[match.key] = match.home if home_goals > away_goals else match.away if away_goals > home_goals else (match.home if rng.random() < 0.5 else match.away)
+        # The caller supplies a bracket ordered from earliest to latest. For a
+        # resolved current final, its winner is the title holder.
+        champion[winners[matches[-1].key]] += 1
+    return {
+        "simulations": simulations,
+        "teams": [
+            {"club": team, "champion_probability": round(champion[team] / simulations, 4)}
+            for team in sorted(teams, key=lambda team: (-champion[team], team))
+        ],
+        "fixtures": [
+            {
+                "key": match.key,
+                "round": match.round_number,
+                "date": match.date,
+                "home": match.home,
+                "away": match.away,
+                "home_win_probability": round(probabilities["home_win"], 4),
+                "draw_probability": round(probabilities["draw"], 4),
+                "away_win_probability": round(probabilities["away_win"], 4),
+                "home_advance_probability": round(probabilities["home_win"] + probabilities["draw"] / 2, 4),
+                "away_advance_probability": round(probabilities["away_win"] + probabilities["draw"] / 2, 4),
+            }
+            for match, _, _, probabilities in fixture_models
+        ],
+    }
