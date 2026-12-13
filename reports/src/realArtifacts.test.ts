@@ -35,6 +35,9 @@ describe('shipped public artifacts', () => {
     expect(forecast.journey[0]).toMatchObject({ opponent: 'Municipalidad de Pilar', home_goals: 33, away_goals: 24, forecast_status: 'reconstructed' })
     expect(forecast.journey[2]).toMatchObject({ opponent: 'Lanús C', forecast_status: 'upcoming' })
     expect(forecast.opening_champion_probability).toBeGreaterThan(0)
+    expect(forecast.semifinalists).toHaveLength(4)
+    expect(forecast.semifinalists.every((team) => team.matches_played === 2)).toBe(true)
+    expect(forecast.semifinalists.find((team) => team.club === 'S.A.P.A.')).toMatchObject({ goals_for: 64, goals_against: 52, goal_difference: 12, players: 18, yellow: 2, two_min: 8 })
   })
 
   it('decodes the completed forecast and retains its pre-match archive', () => {

@@ -66,6 +66,56 @@
       "forecast_status": "upcoming"
     }
   ],
+  "semifinalists": [
+    {
+      "club": "S.A.P.A.",
+      "matches_played": 2,
+      "goals_for": 64,
+      "goals_against": 52,
+      "goal_difference": 12,
+      "players": 18,
+      "yellow": 2,
+      "two_min": 8,
+      "red": 0,
+      "blue": 0
+    },
+    {
+      "club": "Lanús C",
+      "matches_played": 2,
+      "goals_for": 60,
+      "goals_against": 46,
+      "goal_difference": 14,
+      "players": 17,
+      "yellow": 1,
+      "two_min": 5,
+      "red": 0,
+      "blue": 0
+    },
+    {
+      "club": "Palermo Handball",
+      "matches_played": 2,
+      "goals_for": 60,
+      "goals_against": 57,
+      "goal_difference": 3,
+      "players": 17,
+      "yellow": 3,
+      "two_min": 12,
+      "red": 2,
+      "blue": 0
+    },
+    {
+      "club": "S.A.G. Polvorines D",
+      "matches_played": 2,
+      "goals_for": 41,
+      "goals_against": 50,
+      "goal_difference": -9,
+      "players": 16,
+      "yellow": 0,
+      "two_min": 8,
+      "red": 2,
+      "blue": 1
+    }
+  ],
   "teams": [
     {
       "club": "Lanús C",

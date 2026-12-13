@@ -58,6 +58,8 @@ describe('public competition views render with the shipped artifacts', () => {
     expect(html).toContain('Semifinal')
     expect(html).toContain('Probabilidad actual de avanzar')
     expect(html).toContain('Pronóstico histórico reconstruido')
+    expect(html).toContain('Estadísticas de los cuatro semifinalistas')
+    expect(html).toContain('GC: goles recibidos')
   })
 
   it('renders the completed closing view with its preserved pre-match appendix', () => {

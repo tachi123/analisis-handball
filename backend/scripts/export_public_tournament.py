@@ -573,6 +573,44 @@ def build_super_8_forecast_document() -> dict[str, Any]:
         if final_home not in semifinal_winner_to_key or final_away not in semifinal_winner_to_key:
             raise ValueError("Cannot bind Super 8 final to observed semifinal winners")
 
+        confirmed_club_stats = {row["club"]: row for row in club_statistics(db, 13)["rows"]}
+        goals_by_club: dict[str, dict[str, int]] = {}
+        for item in scheduled:
+            _, snapshot, _, _ = _fixture_state(db, item)
+            if snapshot is None:
+                continue
+            home, away = _club_name(item.home_registration), _club_name(item.away_registration)
+            for club, goals_for, goals_against in (
+                (home, snapshot.home_score, snapshot.away_score),
+                (away, snapshot.away_score, snapshot.home_score),
+            ):
+                totals = goals_by_club.setdefault(club, {"matches_played": 0, "goals_for": 0, "goals_against": 0})
+                totals["matches_played"] += 1
+                totals["goals_for"] += goals_for
+                totals["goals_against"] += goals_against
+        semifinalist_stats = []
+        semifinalist_names = {
+            club
+            for item in semifinals
+            for club in (_club_name(item.home_registration), _club_name(item.away_registration))
+        }
+        for club in semifinalist_names:
+            club_stats = confirmed_club_stats.get(club)
+            totals = goals_by_club.get(club)
+            if club_stats is None or totals is None:
+                raise ValueError(f"Confirmed Super 8 statistics are incomplete for semifinalist: {club}")
+            semifinalist_stats.append({
+                "club": club,
+                **totals,
+                "goal_difference": totals["goals_for"] - totals["goals_against"],
+                "players": club_stats["distinct_players"],
+                "yellow": club_stats["yellow"],
+                "two_min": club_stats["two_min"],
+                "red": club_stats["red"],
+                "blue": club_stats["blue"],
+            })
+        semifinalist_stats.sort(key=lambda row: (-row["goals_for"], row["club"]))
+
         quarterfinal_nodes = [
             BracketMatch(
                 key=item.match_number_label,
@@ -684,6 +722,7 @@ def build_super_8_forecast_document() -> dict[str, Any]:
         "sapa_champion_probability": next((row["champion_probability"] for row in forecast["teams"] if _is_sapa(row["club"])), 0.0),
         "opening_champion_probability": next((row["champion_probability"] for row in opening_champion if _is_sapa(row["club"])), 0.0),
         "journey": sapa_journey,
+        "semifinalists": semifinalist_stats,
         "teams": forecast["teams"],
         "fixtures": forecast["fixtures"],
         "disclosure": "Pronóstico estadístico, no garantía. Los porcentajes anteriores se reconstruyeron con los resultados disponibles antes de cada ronda; no son capturas guardadas en esas fechas. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada.",

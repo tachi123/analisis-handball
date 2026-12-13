@@ -138,6 +138,9 @@
 .knockout-probability.title-probability progress::-moz-progress-bar { background: #2563eb; }
 .knockout-match-note { margin: 0; color: #64748b; font-size: .74rem; }
 .knockout-final-context .outcome-probabilities { justify-content: space-around; padding: .8rem; border-radius: 12px; background: #f8fafc; }
+.knockout-stats-table { min-width: 760px; }
+.knockout-stats-table th:not(:first-child), .knockout-stats-table td:not(:first-child) { text-align: center; white-space: nowrap; }
+.knockout-stats-table td:nth-child(3), .knockout-stats-table td:nth-child(4), .knockout-stats-table td:nth-child(5) { font-variant-numeric: tabular-nums; font-weight: 700; }
 
 .podium-wrap { border: 1px solid #e2e8f0; border-radius: 12px; }
 .podium-table td { vertical-align: middle; }

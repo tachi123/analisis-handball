@@ -74,6 +74,17 @@ export function Super8Forecast({ forecast, onBack, onHome, onTournament }: { for
       <div className="outcome-probabilities"><span><b>{percent(finalFixture.home_win_probability)}</b> gana {finalFixture.home}</span><span><b>{percent(finalFixture.draw_probability)}</b> empate al reglamentario</span><span><b>{percent(finalFixture.away_win_probability)}</b> gana {finalFixture.away}</span></div>
     </section>}
 
+    <section className="dashboard-section knockout-semifinalist-stats" aria-labelledby="semifinalist-stats-title">
+      <div className="section-heading"><div><p className="eyebrow">Cuartos + semifinales</p><h2 id="semifinalist-stats-title">Estadísticas de los cuatro semifinalistas</h2></div><small>Acumulado de planillas oficiales confirmadas.</small></div>
+      <div className="table-wrap"><table className="player-table clubs-table knockout-stats-table">
+        <thead><tr><th>Club</th><th>PJ</th><th>GF</th><th>GC</th><th>Dif.</th><th>Jug.</th><th>AM</th><th>2′</th><th>R</th><th>AZ</th></tr></thead>
+        <tbody>{forecast.semifinalists.map((team) => <tr key={team.club} className={isSapa(team.club) ? 'sapa-row' : ''}>
+          <td><strong>{team.club}</strong></td><td>{team.matches_played}</td><td>{team.goals_for}</td><td>{team.goals_against}</td><td>{team.goal_difference > 0 ? `+${team.goal_difference}` : team.goal_difference}</td><td>{team.players}</td><td>{team.yellow}</td><td>{team.two_min}</td><td>{team.red}</td><td>{team.blue}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <p className="knockout-match-note">GF: goles a favor · GC: goles recibidos · AM: amarillas · 2′: exclusiones de dos minutos · R: rojas · AZ: azules. La muestra es de {forecast.semifinalists[0]?.matches_played ?? 0} partidos por equipo.</p>
+    </section>
+
     <p className="forecast-disclosure">{forecast.disclosure}</p>
     <footer className="tournament-footnote">Son estimaciones estadísticas para entender el cruce, no cuotas ni garantías de resultado.</footer>
   </main>
