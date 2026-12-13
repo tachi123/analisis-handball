@@ -326,6 +326,8 @@ export default function App() {
   const activeCompetitionKey = route.competitionKey ?? null
   const [forecast, setForecast] = useState<PublicForecast | null>(null)
   const [super8Forecast, setSuper8Forecast] = useState<KnockoutForecast | null>(null)
+  const [super8ForecastStatus, setSuper8ForecastStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  const [super8ForecastRetry, setSuper8ForecastRetry] = useState(0)
   const seasonClub = route.club ?? 'Lanús C'
   const [seasonCompetitions, setSeasonCompetitions] = useState<PublicCompetition[]>([])
   const [publicMessage, setPublicMessage] = useState('')
@@ -378,7 +380,7 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
 
   useEffect(() => {
     let active = true
-    fetch('tournaments.json')
+    fetch('tournaments.json', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data) => { if (active) setTournamentCatalog(decodePublicTournamentCatalog(data)) })
       .catch(() => { if (active) { setTournamentCatalog(null); setPublicMessage('No se pudo cargar el catálogo de torneos.') } })
@@ -387,14 +389,33 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
 
   useEffect(() => {
     const entry = tournamentCatalog?.tournaments.find((item) => item.key === 'super-8-permanencia-2026')
-    if (!entry?.forecast_file) return
+    if (!tournamentCatalog) return
+    if (!entry?.forecast_file) {
+      setSuper8ForecastStatus('error')
+      setPublicMessage('El catálogo no tiene un archivo de pronóstico para el Super 8.')
+      return
+    }
     let active = true
-    fetch(entry.forecast_file)
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((data) => { if (active) setSuper8Forecast(decodeKnockoutForecast(data)) })
-      .catch(() => { if (active) setSuper8Forecast(null) })
+    setSuper8ForecastStatus('loading')
+    const forecastUrl = new URL(entry.forecast_file, window.location.href)
+    forecastUrl.searchParams.set('v', String(Date.now()))
+    fetch(forecastUrl.toString(), { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error(`Forecast request failed (${response.status})`)))
+      .then((data) => decodeKnockoutForecast(data))
+      .then((data) => {
+        if (!active) return
+        setSuper8Forecast(data)
+        setSuper8ForecastStatus('ready')
+        setPublicMessage('')
+      })
+      .catch(() => {
+        if (!active) return
+        setSuper8Forecast(null)
+        setSuper8ForecastStatus('error')
+        setPublicMessage('No se pudo cargar el pronóstico del Super 8. Probá actualizar la página.')
+      })
     return () => { active = false }
-  }, [tournamentCatalog])
+  }, [tournamentCatalog, super8ForecastRetry])
 
   useEffect(() => {
     if (!catalogLoaded || (catalog && catalog.reports.length > 0 && !selectedReportKey)) return
@@ -446,6 +467,9 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
   }
 
   function openForecast(key = 'permanencia-2026') {
+    if (key === 'super-8-permanencia-2026') {
+      setPublicMessage(super8Forecast ? '' : super8ForecastStatus === 'error' ? 'No se pudo cargar el pronóstico del Super 8.' : 'Cargando pronóstico del Super 8…')
+    }
     navigate({ view: key === 'super-8-permanencia-2026' ? 'super8-forecast' : 'forecast', competitionKey: key })
   }
 
@@ -499,9 +523,6 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
           if (!loaded) throw new Error('Forecast is not published')
           await loadCompetition(loaded.public_key)
           if (active) setPublicMessage('')
-        } else if (view === 'super8-forecast') {
-          if (super8Forecast) setPublicMessage('')
-          else setPublicMessage('Cargando pronóstico del Super 8…')
         } else if (view === 'season') {
           await loadSeason(seasonClub)
         }
@@ -513,7 +534,7 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
     }
     void restoreCurrentRoute()
     return () => { active = false }
-  }, [view, activeCompetitionKey, seasonClub, tournamentCatalog, super8Forecast])
+  }, [view, activeCompetitionKey, seasonClub, tournamentCatalog])
 
   const statusMessage = (text: string) => <main className="report-status"><p role="status">{text}</p></main>
 
@@ -548,7 +569,7 @@ const [videoSeconds, setVideoSeconds] = useState<number | null>(null)
     />
   }
   if (view === 'super8-forecast') {
-    if (!super8Forecast) return statusMessage(publicMessage || 'Cargando pronóstico del Super 8…')
+    if (!super8Forecast) return <main className="report-status"><p role="status">{super8ForecastStatus === 'error' ? publicMessage || 'No se pudo cargar el pronóstico del Super 8.' : publicMessage || 'Cargando pronóstico del Super 8…'}</p>{super8ForecastStatus === 'error' && <button className="home-link" onClick={() => { setPublicMessage('Cargando pronóstico del Super 8…'); setSuper8ForecastStatus('loading'); setSuper8ForecastRetry((retry) => retry + 1) }}>Reintentar</button>}</main>
     return <Super8Forecast forecast={super8Forecast} onBack={() => navigate({ view: 'competitions' })} onHome={() => navigate({ view: 'home' })} onTournament={() => openCompetition('super-8-permanencia-2026')} />
   }
   if (view === 'season') {
