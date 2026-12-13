@@ -1,0 +1,16 @@
+import type { KnockoutForecast } from './knockoutForecast'
+import { formatDate, isSapa, percent } from './competitionFormat'
+
+export function Super8Forecast({ forecast, onBack, onHome, onTournament }: { forecast: KnockoutForecast; onBack: () => void; onHome: () => void; onTournament: () => void }) {
+  const final = forecast.fixtures.find((fixture) => isSapa(fixture.home) || isSapa(fixture.away))
+  const sapaAway = final ? isSapa(final.away) : false
+  const rival = final ? (sapaAway ? final.home : final.away) : null
+  const advance = final ? (sapaAway ? final.away_advance_probability : final.home_advance_probability) : forecast.sapa_champion_probability
+  return <main className="report-shell tournament-shell forecast-shell" aria-labelledby="super8-title">
+    <header className="hero"><p className="eyebrow">Pronóstico · Super 8 · {forecast.season}</p><h1 id="super8-title">La final de <span>SAPA</span></h1><p>{forecast.coverage.label} · Actualizado el {formatDate(forecast.updated_at)}.</p><div className="hero-actions"><button className="home-link" onClick={onBack}>← Torneos</button><button className="home-link" onClick={onHome}>Inicio</button><button className="home-link" onClick={onTournament}>Ver llave →</button></div></header>
+    <section className="sapa-forecast-panel"><div className="sapa-forecast-title"><p className="eyebrow">Nuestro equipo</p><h2>S.A.P.A.</h2><p>Estimación previa a la final.</p></div><div className="finish-cards"><article className="podium"><strong>{percent(forecast.sapa_champion_probability)}</strong><span>probabilidad de campeón</span></article></div>{final && <article className="sapa-next-fixture"><div><p className="eyebrow">Final · {formatDate(final.date)}</p><strong>{final.home} vs {final.away}</strong><span>Rival de SAPA: {rival}</span></div><div className="outcome-probabilities"><span><b>{percent(advance)}</b> avanza / campeón</span><span><b>{percent(final.draw_probability)}</b> empate reglamentario</span></div></article>}</section>
+    <section className="dashboard-section"><div className="section-heading"><div><p className="eyebrow">Llave pendiente</p><h2>Partidos del cierre</h2></div></div><div className="forecast-fixtures fixture-grid">{forecast.fixtures.map((fixture) => <article key={`${fixture.home}-${fixture.away}`} className={isSapa(fixture.home) || isSapa(fixture.away) ? 'sapa-fixture' : ''}><div><strong>{fixture.home} vs {fixture.away}</strong><span>{formatDate(fixture.date)}</span></div><div className="outcome-probabilities"><span><b>{percent(fixture.home_advance_probability)}</b> avanza {fixture.home}</span><span><b>{percent(fixture.away_advance_probability)}</b> avanza {fixture.away}</span></div></article>)}</div></section>
+    <section className="dashboard-section"><div className="section-heading"><div><p className="eyebrow">Título</p><h2>Probabilidad por equipo</h2></div></div><div className="table-wrap"><table className="player-table"><thead><tr><th>Equipo</th><th>Campeón</th></tr></thead><tbody>{forecast.teams.filter((team) => team.champion_probability > 0 || isSapa(team.club)).map((team) => <tr key={team.club} className={isSapa(team.club) ? 'sapa-row' : ''}><td><strong>{team.club}</strong></td><td>{percent(team.champion_probability)}</td></tr>)}</tbody></table></div></section>
+    <p className="forecast-disclosure">{forecast.disclosure}</p>
+  </main>
+}

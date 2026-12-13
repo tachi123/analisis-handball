@@ -415,6 +415,7 @@ def _player_forecast_rows(
 
 def build_competition(entry: dict[str, Any]) -> dict[str, Any]:
     stage_id = int(entry["stage_id"])
+    is_knockout = entry.get("format") == "knockout"
     with SessionLocal() as db:
         stage = db.get(TournamentStage, stage_id)
         if stage is None:
@@ -445,15 +446,17 @@ def build_competition(entry: dict[str, Any]) -> dict[str, Any]:
             "suspended_win": rules.suspended_winner_points,
             "suspended_loss": rules.suspended_loser_points,
         },
-        "standings": _standings_rows(standings),
+        # League ranking/podium points have no meaning in a knockout cup. Keep
+        # the allowlisted array empty instead of exporting a misleading table.
+        "standings": [] if is_knockout else _standings_rows(standings),
         "scorers": _scorer_rows(players),
         "clubs": _club_rows(clubs),
         "rounds": rounds,
         "insights": {
             "matches_counted": insights["matches_counted"],
             "suspended_matches": insights["suspended_matches"],
-            "clubs": _insight_rows(insights),
-            "records": insights["records"],
+            "clubs": [] if is_knockout else _insight_rows(insights),
+            "records": [] if is_knockout else insights["records"],
         },
     }
 

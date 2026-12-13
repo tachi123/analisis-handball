@@ -13,6 +13,11 @@ describe('public report catalog', () => {
     expect(reportLabel(entry)).toBe('2026-10-11 · S.A.P.A. vs Banfield B')
   })
 
+  it('keeps official score separate from observed goals', () => {
+    const decoded = decodePublicReportCatalog({ ...catalog, reports: [{ ...catalog.reports[0], summary: { ...catalog.reports[0].summary, home_goals: 30, official_home_goals: 31, official_away_goals: 30 } }] })
+    expect(decoded.reports[0].summary).toMatchObject({ home_goals: 30, official_home_goals: 31, official_away_goals: 30 })
+  })
+
   it('accepts privacy-safe player aggregates with their report coverage', () => {
     const decoded = decodePublicReportCatalog({ ...catalog, player_summary: [{ team: 'S.A.P.A.', slug: 'ana-perez', name: 'Ana Pérez', jersey_number: 7, reports_in_squad: 1, reports_with_observed_actions: 1, shots: 4, goals: 2, turnovers: 1, recoveries: 3, turnovers_by_block: [0, 1, 0, 0, 0, 0] }] })
     expect(decoded.player_summary[0].reports_in_squad).toBe(1)

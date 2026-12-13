@@ -61,6 +61,15 @@ export function CompetitionDetail({ competition, onBack, onHome, onForecast, onS
   const visibleScorers = scorerClub === 'all' ? competition.scorers.slice(0, 30) : competition.scorers.filter((row) => row.club === scorerClub)
   const round = competition.rounds.find((row) => row.round === selectedRound) ?? competition.rounds[0]
   const isFinished = competition.coverage.pending === 0
+  const isKnockout = competition.public_key === 'super-8-permanencia-2026'
+  const roundName = (number: number) => isKnockout ? ({ 1: 'Cuartos de final', 2: 'Semifinales', 3: 'Tercer puesto y final' }[number] ?? `Llave ${number}`) : `Fecha ${number}`
+  const sapaMatches = isKnockout ? competition.rounds.flatMap((row) => row.matches
+    .filter((match) => isSapa(match.home) || isSapa(match.away))
+    .map((match) => ({ match, home: isSapa(match.home) }))) : []
+  const sapaPlayed = sapaMatches.filter(({ match }) => match.home_goals !== null && match.away_goals !== null)
+  const sapaGoals = sapaPlayed.reduce((total, { match, home }) => total + (home ? match.home_goals! : match.away_goals!), 0)
+  const sapaConceded = sapaPlayed.reduce((total, { match, home }) => total + (home ? match.away_goals! : match.home_goals!), 0)
+  const sapaFinal = sapaMatches.find(({ match }) => match.home_goals === null || match.away_goals === null)
   const title = competition.competition + (competition.zone ? ` · Zona ${competition.zone}` : '')
 
   return <main className="report-shell tournament-shell" aria-labelledby="competition-title">
@@ -74,14 +83,19 @@ export function CompetitionDetail({ competition, onBack, onHome, onForecast, onS
         {onForecast && <button className="home-link" onClick={onForecast}>Pronóstico de cierre →</button>}
         {onSeason && <button className="home-link" onClick={onSeason}>Temporada 2026 de Lanús →</button>}
       </div>
-      <nav className="tournament-nav" aria-label="Secciones del torneo"><a href="#resumen">Resumen</a><a href="#marcas">Marcas</a><a href="#posiciones">Posiciones</a><a href="#fechas">Fechas</a><a href="#goleadores">Goleadores</a><a href="#disciplina">Disciplina</a></nav>
+      <nav className="tournament-nav" aria-label="Secciones del torneo"><a href="#resumen">Resumen</a>{!isKnockout && <><a href="#marcas">Marcas</a><a href="#posiciones">Posiciones</a></>}<a href="#fechas">Llave</a><a href="#goleadores">Goleadores</a><a href="#disciplina">Disciplina</a></nav>
     </header>
 
-    <section className="rule-note" aria-label="Regla de puntos">
+    {!isKnockout && <section className="rule-note" aria-label="Regla de puntos">
       <strong>Cómo se puntúa:</strong> victoria {competition.points_rule.win} · empate {competition.points_rule.draw} · derrota {competition.points_rule.loss}. Suspendido: {competition.points_rule.suspended_win}/{competition.points_rule.suspended_loss} y CP. Desempate olímpico: primero los partidos entre los equipos igualados.
-    </section>
+    </section>}
 
-    {sapa && <section id="resumen" className="sapa-spotlight" aria-label="Resumen de SAPA">
+    {isKnockout && <section id="resumen" className="sapa-spotlight" aria-label="Camino de SAPA en el Super 8">
+      <div className="sapa-spotlight-team"><p className="eyebrow">Nuestro equipo</p><h2>S.A.P.A.</h2><span className="sapa-spotlight-pos">{sapaFinal ? 'Finalista' : 'Campaña en la llave'}</span></div>
+      <div className="sapa-spotlight-stats"><article><strong>{sapaPlayed.length}</strong><span>partidos jugados</span></article><article><strong>{sapaGoals}</strong><span>goles a favor</span></article><article><strong>{sapaConceded}</strong><span>goles recibidos</span></article><article><strong>{sapaFinal ? (sapaFinal.home ? sapaFinal.match.away : sapaFinal.match.home) : '—'}</strong><span>{sapaFinal ? 'rival en la final' : 'rival'}</span></article></div>
+      {onForecast && <p className="sapa-spotlight-extra"><button className="home-link" onClick={onForecast}>Ver probabilidad de ganar la final →</button></p>}
+    </section>}
+    {!isKnockout && sapa && <section id="resumen" className="sapa-spotlight" aria-label="Resumen de SAPA">
       <div className="sapa-spotlight-team">
         <p className="eyebrow">Nuestro equipo</p>
         <h2>S.A.P.A.</h2>
@@ -103,7 +117,7 @@ export function CompetitionDetail({ competition, onBack, onHome, onForecast, onS
       </div>}
     </section>}
 
-    <section id="marcas" className="dashboard-section">
+    {!isKnockout && <section id="marcas" className="dashboard-section">
       <div className="section-heading"><div><p className="eyebrow">Marcas</p><h2>Rachas y extremos del torneo</h2></div></div>
       <div className="record-grid">{competition.insights.records.map((record) => <article className="record-card" key={record.key}>
         <p>{record.label}</p>
@@ -112,9 +126,9 @@ export function CompetitionDetail({ competition, onBack, onHome, onForecast, onS
         <small>{record.detail}</small>
       </article>)}</div>
       <p className="result-legend-note">Verde = ganó · amarillo = empató · rojo = perdió.</p>
-    </section>
+    </section>}
 
-    <section id="posiciones" className="dashboard-section">
+    {!isKnockout && <section id="posiciones" className="dashboard-section">
       <div className="section-heading">
         <div><p className="eyebrow">Clasificación</p><h2>Tabla de posiciones</h2></div>
         <small>Ordenada con el desempate olímpico del torneo.</small>
@@ -130,16 +144,16 @@ export function CompetitionDetail({ competition, onBack, onHome, onForecast, onS
           <td className="standings-points">{row.points}</td>
         </tr>)}</tbody>
       </table></div>
-    </section>
+    </section>}
 
     <section id="fechas" className="dashboard-section">
       <div className="section-heading">
-        <div><p className="eyebrow">Fixture y resultados</p><h2>Fecha por fecha</h2></div>
+        <div><p className="eyebrow">Fixture y resultados</p><h2>{isKnockout ? 'Llave de eliminación directa' : 'Fecha por fecha'}</h2></div>
         <small>{competition.coverage.matches_counted} partidos con resultado · {competition.coverage.pending} pendientes.</small>
       </div>
-      <div className="round-picker" role="tablist" aria-label="Elegir fecha">{competition.rounds.map((row) => <button key={row.round} role="tab" aria-selected={row.round === selectedRound} className={row.round === selectedRound ? 'active' : ''} onClick={() => setSelectedRound(row.round)}>F{row.round}</button>)}</div>
+      <div className="round-picker" role="tablist" aria-label="Elegir fecha">{competition.rounds.map((row) => <button key={row.round} role="tab" aria-selected={row.round === selectedRound} className={row.round === selectedRound ? 'active' : ''} onClick={() => setSelectedRound(row.round)}>{isKnockout ? `Llave ${row.round}` : `F${row.round}`}</button>)}</div>
       {round && <div className="round-panel">
-        <div className="round-panel-head"><strong>Fecha {round.round}</strong><span>{formatDate(round.date)}</span></div>
+        <div className="round-panel-head"><strong>{roundName(round.round)}</strong><span>{formatDate(round.date)}</span></div>
         <div className="round-matches">{round.matches.map((match) => <MatchRow key={`${round.round}-${match.home}-${match.away}`} round={round} match={match} />)}</div>
       </div>}
     </section>

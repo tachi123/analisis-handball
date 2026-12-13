@@ -49,15 +49,16 @@ de torneo y ficha anual de Lanús; falta publicar.
 
 ## Pendiente (corto)
 
-1. **Fecha 15**: bajar los PDFs de los siete resultados informados y ejecutar
+1. **Super 8**: etapa independiente `Super 8 Permanencia 2026 3ªM` (stage `13`), con ocho llaves. Se cargaron y reconciliaron las seis planillas de cuartos y semifinales; quedan programados tercer puesto y final. Su pronóstico usa resultados de Permanencia más las llaves ya disputadas, con la localía neutralizada por sede centralizada.
+2. **Fecha 15**: bajar los PDFs de los siete resultados informados y ejecutar
    `discover_planillas` → `load_femebal_reconciled_planillas` →
    `reconcile_official_planilla_players` para reemplazarlos.
-2. **Reexportar el hub tras cada nueva planilla**:
+3. **Reexportar el hub tras cada nueva planilla**:
    `export_public_competitions.py` → copiar catálogo, tres torneos, pronóstico y
    `tournament.json` a `reports/public` → `npm --prefix reports test` → build.
-3. **Publicar** (commit/push/deploy) sólo cuando el usuario lo pida. Los
+4. **Publicar** (commit/push/deploy) sólo cuando el usuario lo pida. Los
    artefactos locales ya están regenerados y validados.
-4. **Commit/push** (lo hace el usuario; nada commiteado aún).
+5. **Commit/push** (lo hace el usuario; nada commiteado aún).
 
 ## Reglas duras (atajos)
 

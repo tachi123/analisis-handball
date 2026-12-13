@@ -4,10 +4,11 @@ import { formatDate } from './competitionFormat'
 export function Competitions({ catalog, onOpen, onForecast, onHome }: {
   catalog: PublicTournamentCatalog
   onOpen: (key: string) => void
-  onForecast: () => void
+  onForecast: (key: string) => void
   onHome: () => void
 }) {
-  const forecastEntry = catalog.tournaments.find((entry) => entry.forecast_file)
+  const forecastEntry = catalog.tournaments.find((entry) => entry.key === 'super-8-permanencia-2026' && entry.forecast_file)
+    ?? catalog.tournaments.find((entry) => entry.forecast_file)
   return <main className="report-shell tournament-shell" aria-labelledby="competitions-title">
     <header className="hero">
       <p className="eyebrow">FEMEBAL · Temporada 2026</p>
@@ -15,7 +16,7 @@ export function Competitions({ catalog, onOpen, onForecast, onHome }: {
       <p>Resultados y estadísticas derivados de las planillas cargadas.</p>
       <div className="hero-actions">
         <button className="home-link" onClick={onHome}>← Inicio</button>
-        {forecastEntry && <button className="home-link" onClick={onForecast}>Pronóstico de cierre →</button>}
+        {forecastEntry && <button className="home-link" onClick={() => onForecast(forecastEntry.key)}>Pronóstico de cierre →</button>}
       </div>
     </header>
 
@@ -26,19 +27,24 @@ export function Competitions({ catalog, onOpen, onForecast, onHome }: {
           <h2>{entry.label}</h2>
           <span className={`status-pill ${entry.status}`}>{entry.status === 'in_progress' ? 'En curso' : 'Finalizado'}</span>
         </div>
-        {entry.summary.sapa && <div className="competition-card-sapa">
+        {entry.key === 'super-8-permanencia-2026' ? <div className="competition-card-sapa">
+          <div><strong>Finalista</strong><span>SAPA en el Super 8</span></div>
+        </div> : entry.summary.sapa && <div className="competition-card-sapa">
           <div><strong>#{entry.summary.sapa.position}</strong><span>SAPA en la tabla</span></div>
           <div><strong>{entry.summary.sapa.points}</strong><span>puntos</span></div>
           <div><strong>{entry.summary.sapa.played}</strong><span>jugados</span></div>
         </div>}
-        {entry.next_match ? <p className="competition-card-next">
+        {entry.key === 'super-8-permanencia-2026' && entry.next_match ? <p className="competition-card-next">
+          Final: <strong>SAPA vs {entry.next_match.opponent}</strong>
+          <span>{formatDate(entry.next_match.date)} · sede neutral</span>
+        </p> : entry.next_match ? <p className="competition-card-next">
           Próximo: {entry.next_match.location === 'home' ? 'SAPA vs' : 'vs'} <strong>{entry.next_match.opponent}</strong>
           <span>Fecha {entry.next_match.round} · {formatDate(entry.next_match.date)}</span>
         </p> : <p className="competition-card-next muted">Sin partidos pendientes en el fixture cargado.</p>}
         <p className="competition-card-coverage">{entry.coverage.label}</p>
         <div className="competition-card-actions">
-          <button onClick={() => onOpen(entry.key)}>Ver torneo</button>
-          {entry.forecast_file && <button className="secondary" onClick={onForecast}>Pronóstico</button>}
+          <button onClick={() => onOpen(entry.key)}>{entry.key === 'super-8-permanencia-2026' ? 'Ver llave' : 'Ver torneo'}</button>
+          {entry.forecast_file && <button className="secondary" onClick={() => onForecast(entry.key)}>{entry.key === 'super-8-permanencia-2026' ? 'Pronóstico de la final' : 'Pronóstico'}</button>}
         </div>
       </article>)}
     </section>

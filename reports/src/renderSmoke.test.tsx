@@ -13,6 +13,7 @@ const noop = () => undefined
 describe('public competition views render with the shipped artifacts', () => {
   const catalog = decodePublicTournamentCatalog(read('tournaments.json'))
   const permanencia = decodePublicCompetition(read('tournament_permanencia-2026.json'))
+  const super8 = decodePublicCompetition(read('tournament_super-8-permanencia-2026.json'))
   const aperturaB = decodePublicCompetition(read('tournament_apertura-zona-b-2026.json'))
   const forecast = decodePublicForecast(read('forecast_permanencia-2026.json'))
 
@@ -29,6 +30,20 @@ describe('public competition views render with the shipped artifacts', () => {
     expect(html).toContain('Lanús C')
     expect(html).toContain('Rachas y extremos')
     expect(html.indexOf('Rachas y extremos')).toBeLessThan(html.indexOf('Tabla de posiciones'))
+  })
+
+  it('renders the Super 8 as a knockout path, not as a league table', () => {
+    const detail = renderToString(<CompetitionDetail competition={super8} onBack={noop} onHome={noop} onForecast={noop} />)
+    const cards = renderToString(<Competitions catalog={catalog} onOpen={noop} onForecast={noop} onHome={noop} />)
+    expect(detail).toContain('Finalista')
+    expect(detail).toContain('rival en la final')
+    expect(detail).toContain('Llave de eliminación directa')
+    expect(detail).not.toContain('en la tabla')
+    expect(cards).toContain('SAPA en el Super 8')
+    expect(cards).toContain('Finalista')
+    expect(cards).toContain('SAPA vs')
+    expect(cards).toContain('Lanús C')
+    expect(cards).toContain('Pronóstico de la final')
   })
 
   it('renders the completed closing view with its preserved pre-match appendix', () => {

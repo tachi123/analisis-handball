@@ -70,6 +70,13 @@ def write_public_catalog(directory: Path) -> None:
             home_summary, away_summary = summary.get('home', {}), summary.get('away', {})
             if not isinstance(home_summary, dict) or not isinstance(away_summary, dict):
                 continue
+            official_goals = {}
+            for item in candidate.get('reconciliation') or []:
+                if not isinstance(item, dict) or item.get('side') not in {'home', 'away'}:
+                    continue
+                value = item.get('official')
+                if isinstance(value, int) and not isinstance(value, bool):
+                    official_goals[item['side']] = value
             entries.append({
                 'key': key,
                 'date': match.get('date'),
@@ -78,6 +85,8 @@ def write_public_catalog(directory: Path) -> None:
                 'summary': {
                     'home_goals': home_summary.get('goals', 0),
                     'away_goals': away_summary.get('goals', 0),
+                    'official_home_goals': official_goals.get('home'),
+                    'official_away_goals': official_goals.get('away'),
                     'home_shots': home_summary.get('shots', 0),
                     'away_shots': away_summary.get('shots', 0),
                     'home_turnovers': home_summary.get('turnovers', 0),

@@ -49,15 +49,22 @@ def build_knockout_forecast(
         fixture_models.append((match, _poisson_cdf(home_mean), _poisson_cdf(away_mean), _outcome_probabilities(home_mean, away_mean)))
 
     champion = {team: 0 for team in teams}
-    rng = Random(seed)
-    for _ in range(simulations):
-        winners: dict[str, str] = {}
-        for match, home_cdf, away_cdf, _ in fixture_models:
-            home_goals, away_goals = _sample_score(home_cdf, rng), _sample_score(away_cdf, rng)
-            winners[match.key] = match.home if home_goals > away_goals else match.away if away_goals > home_goals else (match.home if rng.random() < 0.5 else match.away)
-        # The caller supplies a bracket ordered from earliest to latest. For a
-        # resolved current final, its winner is the title holder.
-        champion[winners[matches[-1].key]] += 1
+    final_model = next((item for item in fixture_models if "final" in item[0].key.casefold()), fixture_models[-1])
+    final_match, _, _, final_probabilities = final_model
+    # For a known pending final the title probability is the exact advancement
+    # probability. Do not introduce avoidable Monte Carlo variation in the
+    # number shown to the analyst.
+    if len(matches) <= 2 and "final" in final_match.key.casefold():
+        champion[final_match.home] = round((final_probabilities["home_win"] + final_probabilities["draw"] / 2) * simulations)
+        champion[final_match.away] = simulations - champion[final_match.home]
+    else:
+        rng = Random(seed)
+        for _ in range(simulations):
+            winners: dict[str, str] = {}
+            for match, home_cdf, away_cdf, _ in fixture_models:
+                home_goals, away_goals = _sample_score(home_cdf, rng), _sample_score(away_cdf, rng)
+                winners[match.key] = match.home if home_goals > away_goals else match.away if away_goals > home_goals else (match.home if rng.random() < 0.5 else match.away)
+            champion[winners[matches[-1].key]] += 1
     return {
         "simulations": simulations,
         "teams": [

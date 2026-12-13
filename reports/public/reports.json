@@ -9,6 +9,8 @@
       "summary": {
         "home_goals": 30,
         "away_goals": 30,
+        "official_home_goals": 31,
+        "official_away_goals": 30,
         "home_shots": 62,
         "away_shots": 47,
         "home_turnovers": 10,
@@ -26,6 +28,8 @@
       "summary": {
         "home_goals": 36,
         "away_goals": 21,
+        "official_home_goals": 36,
+        "official_away_goals": 21,
         "home_shots": 55,
         "away_shots": 49,
         "home_turnovers": 16,
@@ -43,6 +47,8 @@
       "summary": {
         "home_goals": 28,
         "away_goals": 20,
+        "official_home_goals": 28,
+        "official_away_goals": 20,
         "home_shots": 49,
         "away_shots": 52,
         "home_turnovers": 20,
@@ -60,6 +66,8 @@
       "summary": {
         "home_goals": 31,
         "away_goals": 31,
+        "official_home_goals": 31,
+        "official_away_goals": 31,
         "home_shots": 68,
         "away_shots": 52,
         "home_turnovers": 13,
@@ -77,6 +85,8 @@
       "summary": {
         "home_goals": 30,
         "away_goals": 26,
+        "official_home_goals": 29,
+        "official_away_goals": 26,
         "home_shots": 58,
         "away_shots": 56,
         "home_turnovers": 18,

@@ -11,6 +11,8 @@ export type PublicReportCatalogEntry = {
   summary: {
     home_goals: number
     away_goals: number
+    official_home_goals?: number | null
+    official_away_goals?: number | null
     home_shots: number
     away_shots: number
     home_turnovers: number
@@ -74,9 +76,10 @@ export function decodePublicReportCatalog(value: unknown): PublicReportCatalog {
       if (typeof item.key !== 'string' || !keyPattern.test(item.key)) throw new Error('The public report catalog has an invalid key.')
       if (item.date !== null && typeof item.date !== 'string') throw new Error('The public report catalog has an invalid date.')
       if (typeof item.home_team !== 'string' || typeof item.away_team !== 'string') throw new Error('The public report catalog has invalid teams.')
-      if (!isRecord(item.summary) || Object.keys(item.summary).some((field) => !['home_goals', 'away_goals', 'home_shots', 'away_shots', 'home_turnovers', 'away_turnovers', 'coverage_status', 'video_available', 'official_sheet_confirmed'].includes(field) || forbidden.test(field))) throw new Error('The public report catalog has an invalid summary.')
-      const summary = item.summary
-      for (const field of ['home_goals', 'away_goals', 'home_shots', 'away_shots', 'home_turnovers', 'away_turnovers']) if (typeof summary[field] !== 'number' || summary[field] < 0) throw new Error('The public report catalog has an invalid summary.')
+       if (!isRecord(item.summary) || Object.keys(item.summary).some((field) => !['home_goals', 'away_goals', 'official_home_goals', 'official_away_goals', 'home_shots', 'away_shots', 'home_turnovers', 'away_turnovers', 'coverage_status', 'video_available', 'official_sheet_confirmed'].includes(field) || forbidden.test(field))) throw new Error('The public report catalog has an invalid summary.')
+       const summary = item.summary
+       for (const field of ['home_goals', 'away_goals', 'home_shots', 'away_shots', 'home_turnovers', 'away_turnovers']) if (typeof summary[field] !== 'number' || summary[field] < 0) throw new Error('The public report catalog has an invalid summary.')
+       for (const field of ['official_home_goals', 'official_away_goals']) if (summary[field] !== undefined && summary[field] !== null && (typeof summary[field] !== 'number' || summary[field] < 0)) throw new Error('The public report catalog has an invalid summary.')
       if (summary.coverage_status !== null && summary.coverage_status !== 'complete' && summary.coverage_status !== 'partial') throw new Error('The public report catalog has an invalid summary.')
       if (typeof summary.video_available !== 'boolean' || typeof summary.official_sheet_confirmed !== 'boolean') throw new Error('The public report catalog has an invalid summary.')
       return { key: item.key, date: item.date, home_team: item.home_team, away_team: item.away_team, summary: summary as PublicReportCatalogEntry['summary'] }

@@ -1,0 +1,82 @@
+{
+  "schema_version": "knockout-forecast-v1",
+  "public_key": "super-8-permanencia-2026",
+  "competition": "Super 8 Permanencia 2026",
+  "tournament": "Super 8 Permanencia 2026 3ªM",
+  "season": 2026,
+  "updated_at": "2026-12-13",
+  "coverage": {
+    "matches_total": 8,
+    "matches_counted": 6,
+    "planillas_confirmed": 6,
+    "reported_only": 0,
+    "suspended": 0,
+    "pending": 2,
+    "rounds_played": 2,
+    "rounds_total": 3,
+    "status": "partial",
+    "label": "6 de 8 partidos con resultado · 6 planillas confirmadas"
+  },
+  "sapa_champion_probability": 0.4604,
+  "teams": [
+    {
+      "club": "Lanús C",
+      "champion_probability": 0.5396
+    },
+    {
+      "club": "S.A.P.A.",
+      "champion_probability": 0.4604
+    },
+    {
+      "club": "Banfield B",
+      "champion_probability": 0.0
+    },
+    {
+      "club": "Municipalidad de Pilar",
+      "champion_probability": 0.0
+    },
+    {
+      "club": "Municipalidad de Vicente López C",
+      "champion_probability": 0.0
+    },
+    {
+      "club": "Muñiz Handball B",
+      "champion_probability": 0.0
+    },
+    {
+      "club": "Palermo Handball",
+      "champion_probability": 0.0
+    },
+    {
+      "club": "S.A.G. Polvorines D",
+      "champion_probability": 0.0
+    }
+  ],
+  "fixtures": [
+    {
+      "key": "super8-2026-third-place",
+      "round": 3,
+      "date": "2026-12-13",
+      "home": "S.A.G. Polvorines D",
+      "away": "Palermo Handball",
+      "home_win_probability": 0.3269,
+      "draw_probability": 0.0533,
+      "away_win_probability": 0.6198,
+      "home_advance_probability": 0.3536,
+      "away_advance_probability": 0.6464
+    },
+    {
+      "key": "super8-2026-final",
+      "round": 3,
+      "date": "2026-12-13",
+      "home": "Lanús C",
+      "away": "S.A.P.A.",
+      "home_win_probability": 0.513,
+      "draw_probability": 0.0533,
+      "away_win_probability": 0.4337,
+      "home_advance_probability": 0.5396,
+      "away_advance_probability": 0.4604
+    }
+  ],
+  "disclosure": "Estimación estadística, no garantía. En empate al cierre del tiempo reglamentario se reparte la continuidad en partes iguales hasta contar con la regla oficial publicada."
+}

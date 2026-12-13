@@ -30,6 +30,11 @@ export default function PermanenciaHubPage() {
     () => (fixturesQuery.data ?? []).filter(fixture => fixture.stage.name === 'Torneo Permanencia 2026 3ªM'),
     [fixturesQuery.data],
   )
+  const super8 = useMemo(
+    () => (fixturesQuery.data ?? []).filter(fixture => fixture.stage.name === 'Super 8 Permanencia 2026 3ªM')
+      .sort((left, right) => (left.scheduled_date ?? '').localeCompare(right.scheduled_date ?? '') || (left.match_time ?? '').localeCompare(right.match_time ?? '')),
+    [fixturesQuery.data],
+  )
   const rounds = [...new Set(permanencia.map(fixture => fixture.round_number))].sort((a, b) => a - b)
   const teams = [...new Set(permanencia.flatMap(fixture => [fixture.home_registration.display_name, fixture.away_registration.display_name]))].sort()
 
@@ -57,11 +62,16 @@ export default function PermanenciaHubPage() {
   if (fixturesQuery.isError) return <main className="max-w-6xl mx-auto p-4 text-red-700" role="alert">No se pudo cargar el fixture de Permanencia.</main>
 
   return <main className="max-w-6xl mx-auto space-y-5 p-4">
-    <header className="space-y-1">
+      <header className="space-y-1">
       <p className="text-sm font-semibold text-blue-700">FEMEBAL 2026 · Mayores 3ª Masculino</p>
       <h1 className="text-3xl font-bold tracking-tight">Torneo Permanencia</h1>
       <p className="text-sm text-gray-600">Fixture, resultados y evidencia disponible para navegar cada partido.</p>
-    </header>
+      </header>
+
+      {super8.length > 0 && <section className="card space-y-3 p-4" aria-label="Super 8 Permanencia">
+        <div><p className="text-sm font-semibold text-amber-700">Eliminación directa</p><h2 className="text-xl font-bold">Super 8 Permanencia</h2><p className="text-sm text-gray-600">Etapa independiente de la tabla de Permanencia. Las planillas confirmadas alimentan sus estadísticas sin modificar la fase regular.</p></div>
+        <div className="grid gap-2 md:grid-cols-2">{super8.map(fixture => <article key={fixture.fixture_key} className="rounded border p-3"><p className="text-xs font-semibold text-gray-500">{fixture.round_number === 1 ? 'Cuartos de final' : fixture.round_number === 2 ? 'Semifinales' : fixture.match_time === '14:30' ? '3.º puesto' : 'Final'} · {fixture.scheduled_date ?? 'Sin fecha'} {fixture.match_time ?? ''}</p><p className="mt-1 font-semibold">{fixture.home_registration.display_name} <span className="text-blue-700">{score(fixture)}</span> {fixture.away_registration.display_name}</p><p className="mt-1 text-xs text-gray-600">{resultLabel(fixture)}</p>{fixture.linked_match_id && <Link className="mt-2 inline-flex btn btn-primary" to={`/match/${fixture.linked_match_id}/review`}>Abrir análisis</Link>}</article>)}</div>
+      </section>}
 
     {standings && (
       <section className="card p-4 mb-4">

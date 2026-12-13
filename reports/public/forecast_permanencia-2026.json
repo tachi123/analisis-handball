@@ -4,7 +4,7 @@
   "competition": "Permanencia 2026",
   "tournament": "Torneo Permanencia 2026 3ªM",
   "season": 2026,
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-13",
   "coverage": {
     "matches_total": 120,
     "matches_counted": 120,
@@ -2632,6 +2632,10 @@
       {
         "key": "apertura-zona-b-2026",
         "label": "Apertura 2026 · Zona B"
+      },
+      {
+        "key": "super-8-permanencia-2026",
+        "label": "Super 8 · Permanencia 2026"
       }
     ]
   }
