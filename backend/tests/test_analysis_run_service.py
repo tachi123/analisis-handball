@@ -39,3 +39,22 @@ def test_run_creator_can_write_to_active_run():
 
     assert require_writable_run(db, db.get(Match, 1), 20, user).status == "active"
     engine.dispose()
+
+
+def test_write_without_a_run_does_not_split_active_reads_and_draft_writes():
+    engine = create_engine("sqlite://")
+    db = sessionmaker(bind=engine)()
+    Base.metadata.create_all(engine)
+    user = User(id=1, email="analyst@example.com", hashed_password="x", full_name="Analyst")
+    db.add_all([
+        user,
+        Match(id=1, canonical_analysis_enabled=True),
+        AnalysisRun(id=10, match_id=1, mode="video", status="active", created_by_user_id=user.id),
+        AnalysisRun(id=11, match_id=1, mode="video", status="draft", created_by_user_id=user.id),
+    ])
+    db.commit()
+
+    with pytest.raises(ValueError, match="explicit draft run"):
+        require_writable_run(db, db.get(Match, 1), None, user)
+    assert require_writable_run(db, db.get(Match, 1), 11, user).id == 11
+    engine.dispose()

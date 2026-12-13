@@ -24,6 +24,9 @@ const ENDED = 0
 const CUED = 5
 const PAUSE_TIMEOUT_MS = 2000
 const RECENT_TIMESTAMP_MS = 5000
+// Some browser/provider combinations create the API iframe but never emit a
+// terminal error or onReady. Do not leave the review screen as a blank player.
+const PLAYER_READY_TIMEOUT_MS = 8000
 
 export function useYouTubeSync(source: VideoSource | null, initialTime = 0, localPlaybackUrl?: string): SyncState {
   const sourceIdentity = source ? `${source.id}:${source.provider}:${source.provider_video_id}` : null
@@ -130,6 +133,11 @@ export function useYouTubeSync(source: VideoSource | null, initialTime = 0, loca
     }
 
     let disposed = false
+    let readyTimeout: number | null = null
+    const clearReadyTimeout = () => {
+      if (readyTimeout !== null) window.clearTimeout(readyTimeout)
+      readyTimeout = null
+    }
     const startPolling = () => {
       stopPolling()
       interval.current = window.setInterval(observeTime, 500)
@@ -141,16 +149,25 @@ export function useYouTubeSync(source: VideoSource | null, initialTime = 0, loca
       pendingPauseRead.current = null
       settleWithCurrentTime(pending.resolve, pending.reject)
     }
+    readyTimeout = window.setTimeout(() => {
+      if (disposed) return
+      disposed = true
+      destroyPlayer('El reproductor de YouTube no confirmó que estuviera listo.')
+      setAvailability('player_error')
+    }, PLAYER_READY_TIMEOUT_MS)
     loadYouTubeIframeApi().then(YT => {
       if (disposed || !playerRef.current) return
       player.current = new YT.Player(playerRef.current, {
         videoId: activeSource.provider_video_id,
-        // youtube-nocookie is a documented Player host and preserves the existing privacy-enhanced embed behavior.
-        host: 'https://www.youtube-nocookie.com',
+        // The video's oEmbed response supplies the standard YouTube host. Some
+        // creator videos allow that embed but reject the privacy-enhanced host,
+        // so use the provider's advertised playback origin here.
+        host: 'https://www.youtube.com',
         playerVars: { enablejsapi: 1, playsinline: 1, origin: window.location.origin, ...(sourceInitialTime > 0 ? { start: Math.floor(sourceInitialTime) } : {}) },
         events: {
           onReady: () => {
             if (disposed) return
+            clearReadyTimeout()
             setAvailability('ready')
             observeTime()
           },
@@ -171,22 +188,35 @@ export function useYouTubeSync(source: VideoSource | null, initialTime = 0, loca
           onError: ({ data }) => {
             if (disposed) return
             disposed = true
+            clearReadyTimeout()
             destroyPlayer('El reproductor de YouTube dejó de estar disponible antes de terminar la lectura.')
             setAvailability(playerAvailability(data))
           },
         },
       })
     }).catch(() => {
-      if (!disposed) setAvailability('player_error')
+      if (!disposed) {
+        clearReadyTimeout()
+        setAvailability('player_error')
+      }
     })
     return () => {
       disposed = true
+      clearReadyTimeout()
       destroyPlayer('El reproductor de YouTube fue reemplazado antes de terminar la lectura.')
     }
   }, [destroyPlayer, localPlaybackUrl, observeTime, retryGeneration, settleWithCurrentTime, sourceIdentity, stopPolling])
 
   const localVideo = () => (playerRef.current as unknown) instanceof HTMLVideoElement ? playerRef.current as unknown as HTMLVideoElement : null
-  const seekTo = useCallback((seconds: number) => { const video = localVideo(); if (video) video.currentTime = Math.max(0, seconds); else player.current?.seekTo(Math.max(0, seconds), true) }, [])
+  const seekTo = useCallback((seconds: number) => {
+    const target = Math.max(0, seconds)
+    const video = localVideo()
+    if (video) {
+      video.currentTime = target
+      return
+    }
+    player.current?.seekTo(target, true)
+  }, [])
   const play = useCallback(() => { const video = localVideo(); if (video) void video.play(); else player.current?.playVideo() }, [])
   const pause = useCallback(() => { const video = localVideo(); if (video) video.pause(); else player.current?.pauseVideo() }, [])
   const retry = useCallback(() => setRetryGeneration(generation => generation + 1), [])

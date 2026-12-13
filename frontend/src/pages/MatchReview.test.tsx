@@ -297,18 +297,36 @@ describe('MatchReview', () => {
     expect(screen.getByText(/el comienzo del reloj alcanza/i)).toBeTruthy()
   })
 
-  it('keeps the player mount available and retries the player from the unavailable UI', async () => {
+  it('offers direct playback, then restores the player mount to retry synchronization', async () => {
     playerState.availability = 'player_error'
     renderWorkspace()
 
     await screen.findByRole('alert')
+    const fallback = screen.getByTitle('Video del partido (reproducción directa)')
+    expect(fallback.tagName).toBe('IFRAME')
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar sincronización' }))
+    await waitFor(() => expect(playerState.retry).toHaveBeenCalledOnce())
     const playerMount = screen.getByTitle('Video del partido')
     expect(playerMount.classList.contains('aspect-video')).toBe(true)
     expect(playerMount.classList.contains('w-full')).toBe(true)
-    expect(playerMount.classList.contains('hidden')).toBe(false)
-    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
-    await waitFor(() => expect(playerState.retry).toHaveBeenCalledOnce())
-    expect(screen.getByTitle('Video del partido')).toBe(playerMount)
+  })
+
+  it('shows recovery controls when a ready YouTube player is visibly blank', async () => {
+    renderWorkspace()
+
+    fireEvent.click(await screen.findByRole('button', { name: '¿Video en blanco? Recuperar' }))
+    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Reintentar sincronización' })).toBeTruthy()
+  })
+
+  it('persists a recovered YouTube player as ready instead of retaining its prior error', async () => {
+    const unavailableSession = { ...session(), source: { ...session().source, availability_state: 'embedding_disabled' as const } }
+    getAnalysisSession.mockResolvedValue(unavailableSession)
+    renderWorkspace()
+
+    await waitFor(() => expect(saveAnalysisSession).toHaveBeenCalledWith(1, expect.objectContaining({
+      source: { url: 'https://youtu.be/abcdefghijk', availability_state: 'ready' },
+    })))
   })
 
   it('disables kickoff with actionable copy when either match team is missing', async () => {

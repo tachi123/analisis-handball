@@ -196,7 +196,7 @@ const enable = useMutation({
   }, [])
 
   useEffect(() => {
-    if (!session?.source || !unavailable.has(player.availability) || player.availability === session.source.availability_state || saveSession.isPending) return
+    if (!session?.source || player.availability === 'loading' || player.availability === session.source.availability_state || saveSession.isPending) return
     saveSession.mutate(checkpoint(session, { source: { url: session.source.original_url, availability_state: player.availability } }))
   }, [player.availability, saveSession, session])
 
@@ -337,7 +337,7 @@ const enable = useMutation({
                  pendingKickoff={pendingKickoff}
                  pendingKickoffs={pendingKickoffs}
                  selectPendingKickoff={setSelectedPendingKickoffId}
-                 videoReady={isLive || (Boolean(session.source) && player.availability === 'ready')}
+                  videoReady={isLive || Boolean(session.source)}
                 mark={mark} 
                 recordKickoff={() => kickoff.mutate()}
                 recordingKickoff={kickoff.isPending}
@@ -389,7 +389,7 @@ const enable = useMutation({
         awayTeam={{ id: matchQuery.data?.away_team?.id ?? 0, name: matchQuery.data?.away_team?.name ?? 'Visitante' }}
         officialHomePlayers={officialHomePlayers}
         officialAwayPlayers={officialAwayPlayers}
-         hasVideo={!isLive && !isManual && !playerUnavailable}
+          hasVideo={!isLive && !isManual && Boolean(session?.source)}
          manualVideo={isManual}
          currentVideoTime={isLive ? liveClock.elapsedSeconds : currentVideoTime}
          videoSourceId={isLive ? null : session?.source?.id ?? null}

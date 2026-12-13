@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import type { CanonicalEvent } from '../types'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CanonicalEvent, CanonicalEventKind } from '../types'
 import { videoAnchorSeconds } from '../timelineInteractions'
 import { eventLabel, evidenceLabel, matchTimeLabel } from '../canonicalPresentation'
 
@@ -18,13 +18,18 @@ type Props = {
   activeOnly?: boolean
 }
 
+type TimelineFilter = CanonicalEventKind | 'all' | 'seven_meter_shot'
+
 export default function EventTimeline({ events, selectedId, highlightedId, onSelect, onViewVideo, onRevise, onDelete, teamLabels = {}, playerLabels = {}, activeOnly = true }: Props) {
   const rows = useRef(new Map<number, HTMLLIElement>())
+  const [kindFilter, setKindFilter] = useState<TimelineFilter>('all')
   useEffect(() => { if (highlightedId) rows.current.get(highlightedId)?.scrollIntoView?.({ block: 'nearest' }) }, [highlightedId])
+  const kinds = useMemo(() => [...new Set(events.map(event => event.payload.kind))].sort(), [events])
   const visibleEvents = (activeOnly ? events.filter(e => e.active) : [...events])
+    .filter(event => kindFilter === 'all' || (kindFilter === 'seven_meter_shot' ? event.payload.kind === 'shot' && event.payload.shot_zone === 7 : event.payload.kind === kindFilter))
     .sort((left, right) => right.sequence - left.sequence)
   return <section className="card space-y-2" aria-label="Línea de tiempo de eventos">
-    <h2 className="font-semibold">Eventos</h2>
+    <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Eventos</h2><label className="text-sm">Tipo <select aria-label="Filtrar por tipo de incidencia" className="review-target ml-1 rounded border p-1" value={kindFilter} onChange={event => setKindFilter(event.target.value as TimelineFilter)}><option value="all">Todas</option><option value="seven_meter_shot">Lanzamientos de 7 m</option>{kinds.map(kind => <option key={kind} value={kind}>{eventLabel(kind, null)}</option>)}</select></label></div>
     <p className="sr-only" aria-live="polite">{highlightedId ? `Evento ${highlightedId} resaltado por el video` : ''}</p>
     <ul className="space-y-2">{visibleEvents.map(event => {
        const videoTime = videoAnchorSeconds(event)

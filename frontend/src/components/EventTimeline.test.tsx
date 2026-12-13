@@ -15,7 +15,7 @@ describe('EventTimeline', () => {
     fireEvent.click(screen.getByRole('button', { name: /#1/ }))
     expect(onSelect).toHaveBeenCalledWith(events[0])
     expect(screen.getAllByRole('button', { name: /tiempo de partido pendiente de confirmar/i }).length).toBeGreaterThan(0)
-    expect(screen.getByText(/Lanzamiento/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /#1 · Lanzamiento/ })).toBeTruthy()
     expect(screen.getByText(/evidencia de video no disponible/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Ver en video' }))
     expect(onViewVideo).toHaveBeenCalledWith(events[0])
@@ -24,6 +24,24 @@ describe('EventTimeline', () => {
   it('finds the closest event that actually has video evidence', () => {
     expect(closestEventId(events, 10)).toBe(1)
     expect(closestEventId([events[1]], 10)).toBeNull()
+  })
+
+  it('filters the timeline by incident type', () => {
+    render(<EventTimeline events={events} selectedId={null} highlightedId={null} onSelect={vi.fn()} onRevise={vi.fn()} />)
+
+    fireEvent.change(screen.getByLabelText('Filtrar por tipo de incidencia'), { target: { value: 'turnover' } })
+    expect(screen.getByRole('button', { name: /#2 · Pérdida/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /#1 · Lanzamiento/ })).toBeNull()
+  })
+
+  it('filters only shots recorded from seven metres', () => {
+    const sevenMetres = { ...events[0], id: 3, sequence: 3, payload: { ...events[0].payload, shot_zone: 7 as const } }
+    render(<EventTimeline events={[...events, sevenMetres]} selectedId={null} highlightedId={null} onSelect={vi.fn()} onRevise={vi.fn()} />)
+
+    fireEvent.change(screen.getByLabelText('Filtrar por tipo de incidencia'), { target: { value: 'seven_meter_shot' } })
+    expect(screen.getByRole('button', { name: /#3 · Lanzamiento/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /#1 · Lanzamiento/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /#2 · Pérdida/ })).toBeNull()
   })
 
   it('auto-scrolls the runtime-highlighted row and gives revise controls a 44px target', () => {

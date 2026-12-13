@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseVideoPosition } from './MatchReviewVideoSection'
+import { parseVideoPosition, youtubeFallbackEmbedUrl } from './MatchReviewVideoSection'
 
 describe('parseVideoPosition', () => {
   it('accepts seconds and mm:ss without accepting a game-clock value', () => {
@@ -11,5 +11,11 @@ describe('parseVideoPosition', () => {
     expect(parseVideoPosition('-1')).toBeNull()
     expect(parseVideoPosition('01:60')).toBeNull()
     expect(parseVideoPosition('')).toBeNull()
+  })
+})
+
+describe('youtubeFallbackEmbedUrl', () => {
+  it('uses the official player without the IFrame API and keeps the current position', () => {
+    expect(youtubeFallbackEmbedUrl('JLSMyQLkGFE', 24.9)).toBe('https://www.youtube.com/embed/JLSMyQLkGFE?playsinline=1&start=24')
   })
 })

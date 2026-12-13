@@ -61,7 +61,7 @@ describe('useYouTubeSync', () => {
     await makeApiReady()
     expect(createPlayer).toHaveBeenCalledOnce()
     expect(options.videoId).toBe(source.provider_video_id)
-    expect(options.host).toBe('https://www.youtube-nocookie.com')
+    expect(options.host).toBe('https://www.youtube.com')
     expect(options.playerVars).toMatchObject({ enablejsapi: 1, playsinline: 1, origin: window.location.origin })
 
     act(() => options.events.onReady())
@@ -224,4 +224,25 @@ describe('useYouTubeSync', () => {
     await makeApiReady()
     expect((await screen.findByLabelText('availability')).textContent).toBe('player_error')
   })
+
+  it('falls back when the API player never confirms readiness', async () => {
+    vi.useFakeTimers()
+    window.YT = { Player: createPlayer as unknown as new (element: HTMLElement, options: YouTubePlayerOptions) => YouTubePlayer }
+    render(<Probe />)
+    await makeApiReady()
+
+    act(() => { vi.advanceTimersByTime(8000) })
+    expect(fakePlayer.destroy).toHaveBeenCalledOnce()
+    expect(screen.getByLabelText('availability').textContent).toBe('player_error')
+  })
+
+  it('falls back when the IFrame API script never finishes loading', () => {
+    vi.useFakeTimers()
+    render(<Probe />)
+
+    act(() => { vi.advanceTimersByTime(8000) })
+    expect(createPlayer).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('availability').textContent).toBe('player_error')
+  })
+
 })

@@ -27,8 +27,12 @@ def resolve_run(db: Session, match_id: int, run_id: int | None = None) -> Analys
 
 def require_writable_run(db: Session, match: Match, run_id: int | None, user: User) -> AnalysisRun:
     if run_id is None:
+        # A migrated database with real runs must name the draft explicitly.
+        # Otherwise reads resolve the active run while writes can accidentally
+        # target the sole draft, splitting one review across two runs.
+        if active_run(db, match.id) is not None:
+            raise AnalysisRunError("an explicit draft run is required for writes")
         # This is only for metadata-created test fixtures that did not run Alembic.
-        # A migrated database always has an explicit active or legacy run.
         if db.query(AnalysisRun).filter_by(match_id=match.id).count() == 0:
             run = AnalysisRun(match_id=match.id, mode="legacy", status="draft", created_by_user_id=user.id)
             db.add(run)
